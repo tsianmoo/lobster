@@ -1,0 +1,35 @@
+{
+  "id": "table_1782462853201_baf0ry5sb",
+  "name": "零售单qq6月",
+  "fileName": "零售单qq6月.xlsx",
+  "columns": [
+    "单据日期",
+    "店仓",
+    "求和项:零售金额",
+    "求和项:成交金额"
+  ],
+  "rowCount": 150,
+  "createdAt": "2026-06-26T08:34:13.201Z",
+  "columnConfigs": [
+    {
+      "name": "单据日期",
+      "type": "date",
+      "visible": true
+    },
+    {
+      "name": "店仓",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "求和项:零售金额",
+      "type": "number",
+      "visible": true
+    },
+    {
+      "name": "求和项:成交金额",
+      "type": "number",
+      "visible": true
+    }
+  ]
+}
