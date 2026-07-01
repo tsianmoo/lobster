@@ -54,10 +54,12 @@ export default function DesignerPage() {
     if (!canvasElement) return '';
 
     try {
-      // Capture at full size first
+      // Capture at full size first, skip fonts to avoid CSS security errors
       const dataUrl = await toJpeg(canvasElement, {
         quality: 0.5,
         pixelRatio: 0.5, // Use half resolution for thumbnail
+        skipFonts: true, // Skip font embedding to avoid cross-origin CSS errors
+        fontEmbedCSS: '', // Disable font CSS embedding
       });
       return dataUrl;
     } catch (err) {

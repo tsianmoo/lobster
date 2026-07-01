@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import {
   BarChart,
   Bar,
@@ -742,7 +743,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
           }
           
-          return patternContent;
+          return <React.Fragment key={key}>{patternContent}</React.Fragment>;
         })}
       </defs>
     );
