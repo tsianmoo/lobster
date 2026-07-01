@@ -674,7 +674,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
           switch (sFillPattern) {
             case 'diagonal-stripes':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <path d={`M0,${sPatternSize} l${sPatternSize},-${sPatternSize} M-${sPatternSize/4},${sPatternSize/4} l${sPatternSize/2},-${sPatternSize/2} M${sPatternSize*3/4},${sPatternSize*5/4} l${sPatternSize/2},-${sPatternSize/2}`} 
                     stroke={sPatternForegroundColor} strokeWidth={sPatternStrokeWidth} opacity={sPatternOpacity} />
@@ -683,7 +683,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'cross-stripes':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <path d={`M0,${sPatternSize/2} h${sPatternSize} M${sPatternSize/2},0 v${sPatternSize}`} 
                     stroke={sPatternForegroundColor} strokeWidth={sPatternStrokeWidth} opacity={sPatternOpacity} />
@@ -692,7 +692,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'dots':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <circle cx={sPatternSize/2} cy={sPatternSize/2} r={sPatternSize/4} fill={sPatternForegroundColor} opacity={sPatternOpacity} />
                 </pattern>
@@ -700,7 +700,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'grid':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <path d={`M${sPatternSize},0 v${sPatternSize} M0,${sPatternSize} h${sPatternSize}`} 
                     stroke={sPatternForegroundColor} strokeWidth={sPatternStrokeWidth} opacity={sPatternOpacity} />
@@ -709,7 +709,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'zigzag':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize/2}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize/2}>
                   <rect width={sPatternSize} height={sPatternSize/2} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <path d={`M0,${sPatternSize/4} l${sPatternSize/4},-${sPatternSize/4} l${sPatternSize/4},${sPatternSize/4} l${sPatternSize/4},-${sPatternSize/4} l${sPatternSize/4},${sPatternSize/4}`} 
                     stroke={sPatternForegroundColor} strokeWidth={sPatternStrokeWidth} fill="none" opacity={sPatternOpacity} />
@@ -718,7 +718,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'waves':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize/2}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize/2}>
                   <rect width={sPatternSize} height={sPatternSize/2} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <path d={`M0,${sPatternSize/4} q${sPatternSize/4},-${sPatternSize/4} ${sPatternSize/2},0 t${sPatternSize/2},0`} 
                     stroke={sPatternForegroundColor} strokeWidth={sPatternStrokeWidth} fill="none" opacity={sPatternOpacity} />
@@ -727,7 +727,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'blocks':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <rect x={sPatternSize*0.15} y={sPatternSize*0.15} width={sPatternSize*0.7} height={sPatternSize*0.7} fill={sPatternForegroundColor} opacity={sPatternOpacity} />
                 </pattern>
@@ -735,7 +735,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
               break;
             case 'horizontal-stripes':
               patternContent = (
-                <pattern id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
+                <pattern key={key} id={patternId} patternUnits="userSpaceOnUse" width={sPatternSize} height={sPatternSize}>
                   <rect width={sPatternSize} height={sPatternSize} fill={sPatternBackgroundColor === 'transparent' ? baseColor : sPatternBackgroundColor} fillOpacity={sPatternBackgroundOpacity} />
                   <rect x="0" y={sPatternSize*0.3} width={sPatternSize} height={sPatternSize*0.4} fill={sPatternForegroundColor} opacity={sPatternOpacity} />
                 </pattern>

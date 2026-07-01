@@ -60,6 +60,7 @@ export default function DesignerPage() {
         pixelRatio: 0.5, // Use half resolution for thumbnail
         skipFonts: true, // Skip font embedding to avoid cross-origin CSS errors
         fontEmbedCSS: '', // Disable font CSS embedding
+        skipAutoScale: true, // Skip automatic scaling
       });
       return dataUrl;
     } catch (err) {
