@@ -25,6 +25,7 @@ import type {
   ProgressConfig,
 } from '@/types/designer';
 import { useRef } from 'react';
+import { ColorPicker } from '@/components/ui/color-picker';
 import {
   Palette,
   Type,
@@ -192,20 +193,12 @@ function PagePropertyPanel() {
             {pageConfig.backgroundType === 'color' && (
               <div>
                 <label className="designer-label">背景颜色</label>
-                <div className="color-input-wrapper">
-                  <input
-                    type="color"
-                    className="color-input-swatch"
-                    value={pageConfig.backgroundColor}
-                    onChange={(e) => updatePageConfig({ backgroundColor: e.target.value })}
-                  />
-                  <input
-                    type="text"
-                    className="designer-input color-input-text"
-                    value={pageConfig.backgroundColor}
-                    onChange={(e) => updatePageConfig({ backgroundColor: e.target.value })}
-                  />
-                </div>
+                <ColorPicker
+                  value={pageConfig.backgroundColor}
+                  opacity={pageConfig.backgroundOpacity || 1}
+                  onChange={(color, opacity) => updatePageConfig({ backgroundColor: color, backgroundOpacity: opacity })}
+                  label="背景"
+                />
               </div>
             )}
 
@@ -327,34 +320,11 @@ function PagePropertyPanel() {
                 {/* Grid color */}
                 <div>
                   <label className="designer-label">网格颜色</label>
-                  <div className="color-input-wrapper">
-                    <input
-                      type="color"
-                      className="color-input-swatch"
-                      value={pageConfig.gridColor}
-                      onChange={(e) => updatePageConfig({ gridColor: e.target.value })}
-                    />
-                    <input
-                      type="text"
-                      className="designer-input color-input-text"
-                      value={pageConfig.gridColor}
-                      onChange={(e) => updatePageConfig({ gridColor: e.target.value })}
-                    />
-                  </div>
-                </div>
-
-                {/* Grid opacity */}
-                <div>
-                  <label className="designer-label">网格透明度 ({Math.round(pageConfig.gridOpacity * 100)}%)</label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ background: '#e5e7eb', accentColor: '#3b82f6' }}
-                    value={pageConfig.gridOpacity}
-                    onChange={(e) => updatePageConfig({ gridOpacity: Number(e.target.value) })}
+                  <ColorPicker
+                    value={pageConfig.gridColor}
+                    opacity={pageConfig.gridOpacity}
+                    onChange={(color, opacity) => updatePageConfig({ gridColor: color, gridOpacity: opacity })}
+                    label="网格"
                   />
                 </div>
 
@@ -599,34 +569,14 @@ function StyleTab({ component }: { component: NonNullable<ReturnType<typeof useD
           <Palette size={12} />
           背景
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {/* 背景颜色 */}
-          <div className="flex items-center gap-1.5">
-            <input
-              type="color"
-              className="w-4 h-4 rounded cursor-pointer border border-gray-200"
-              value={component.chartStyle.backgroundColor}
-              onChange={(e) => updateChartStyle(component.id, { backgroundColor: e.target.value })}
-            />
-            <input
-              type="text"
-              className="designer-input flex-1"
-              value={component.chartStyle.backgroundColor}
-              onChange={(e) => updateChartStyle(component.id, { backgroundColor: e.target.value })}
-            />
-          </div>
-          {/* 透明度 */}
-          <div className="relative">
-            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
-            <input
-              type="number"
-              className="designer-input w-full !pl-10"
-              min="0"
-              max="100"
-              value={Math.round(component.chartStyle.backgroundOpacity * 100)}
-              onChange={(e) => updateChartStyle(component.id, { backgroundOpacity: Number(e.target.value) / 100 })}
-            />
-          </div>
+          <ColorPicker
+            value={component.chartStyle.backgroundColor}
+            opacity={component.chartStyle.backgroundOpacity}
+            onChange={(color, opacity) => updateChartStyle(component.id, { backgroundColor: color, backgroundOpacity: opacity })}
+            label="背景"
+          />
         </div>
       </div>
 
@@ -836,23 +786,16 @@ function StyleTab({ component }: { component: NonNullable<ReturnType<typeof useD
           边框
         </div>
         <div className="space-y-2">
-          {/* 第一行：边框颜色 + 边框粗细 */}
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex items-center gap-1.5">
-              <input
-                type="color"
-                className="w-4 h-4 rounded cursor-pointer border border-gray-200"
-                value={component.chartStyle.borderColor}
-                onChange={(e) => updateChartStyle(component.id, { borderColor: e.target.value })}
-              />
-              <input
-                type="text"
-                className="designer-input flex-1"
-                placeholder="边框颜色"
-                value={component.chartStyle.borderColor}
-                onChange={(e) => updateChartStyle(component.id, { borderColor: e.target.value })}
-              />
-            </div>
+          {/* 边框设置 */}
+          <div className="space-y-2">
+            {/* 边框颜色 */}
+            <ColorPicker
+              value={component.chartStyle.borderColor}
+              opacity={component.chartStyle.borderOpacity}
+              onChange={(color, opacity) => updateChartStyle(component.id, { borderColor: color, borderOpacity: opacity })}
+              label="边框"
+            />
+            {/* 边框粗细 */}
             <div className="relative">
               <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
               <input
@@ -864,20 +807,7 @@ function StyleTab({ component }: { component: NonNullable<ReturnType<typeof useD
                 onChange={(e) => updateChartStyle(component.id, { borderWidth: Number(e.target.value) })}
               />
             </div>
-          </div>
-          {/* 第二行：透明度 + 线条样式 */}
-          <div className="grid grid-cols-2 gap-2">
-            <div className="relative">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
-              <input
-                type="number"
-                className="designer-input w-full !pl-10"
-                min="0"
-                max="100"
-                value={Math.round(component.chartStyle.borderOpacity * 100)}
-                onChange={(e) => updateChartStyle(component.id, { borderOpacity: Number(e.target.value) / 100 })}
-              />
-            </div>
+            {/* 线条样式 */}
             <div className="flex items-center gap-1">
               {(['solid', 'dashed', 'dotted'] as const).map((style) => (
                 <button
