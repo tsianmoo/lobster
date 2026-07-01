@@ -1,0 +1,191 @@
+{
+  "id": "table_1782450567841_35xlnio97",
+  "name": "工作簿9",
+  "fileName": "工作簿9.xlsx",
+  "columns": [
+    "单据日期",
+    "单据编号",
+    "款号",
+    "颜色",
+    "尺寸",
+    "店仓",
+    "店仓.编号",
+    "营业员",
+    "营业员.编号",
+    "颜色尺寸属性2ID.描述",
+    "品牌",
+    "年份",
+    "季节",
+    "销售季节",
+    "大类",
+    "款型",
+    "波段",
+    "销售区域",
+    "POS零售单号",
+    "零售单类型",
+    "条码",
+    "图片",
+    "品名",
+    "商品.款型组.属性描述",
+    "数量",
+    "零售价",
+    "成交价",
+    "零售金额",
+    "成交金额",
+    "折扣"
+  ],
+  "rowCount": 961,
+  "createdAt": "2026-06-26T05:09:27.841Z",
+  "columnConfigs": [
+    {
+      "name": "单据日期",
+      "type": "date",
+      "visible": true
+    },
+    {
+      "name": "单据编号",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "款号",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "颜色",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "尺寸",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "店仓",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "店仓.编号",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "营业员",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "营业员.编号",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "颜色尺寸属性2ID.描述",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "品牌",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "年份",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "季节",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "销售季节",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "大类",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "款型",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "波段",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "销售区域",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "POS零售单号",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "零售单类型",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "条码",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "图片",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "品名",
+      "type": "text",
+      "visible": true
+    },
+    {
+      "name": "商品.款型组.属性描述",
+      "type": "text",
+      "visible": false
+    },
+    {
+      "name": "数量",
+      "type": "number",
+      "visible": true
+    },
+    {
+      "name": "零售价",
+      "type": "number",
+      "visible": false
+    },
+    {
+      "name": "成交价",
+      "type": "number",
+      "visible": false
+    },
+    {
+      "name": "零售金额",
+      "type": "number",
+      "visible": false
+    },
+    {
+      "name": "成交金额",
+      "type": "number",
+      "visible": true
+    },
+    {
+      "name": "折扣",
+      "type": "number",
+      "visible": false
+    }
+  ]
+}
