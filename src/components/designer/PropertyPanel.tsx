@@ -1089,10 +1089,6 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
 
   return (
     <div className="panel-section">
-      <div className="panel-section-title flex items-center gap-1">
-        <Grid3x3 size={9} />
-        图表网格
-      </div>
       <div className="space-y-1.5">
         {/* 横向网格线 */}
         <div className="flex items-center justify-between">
