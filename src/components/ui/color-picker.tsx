@@ -11,6 +11,7 @@ interface ColorPickerProps {
   showOpacity?: boolean; // 是否显示透明度
   visible?: boolean; // 是否可见
   onVisibleChange?: (visible: boolean) => void; // 可见性变化回调
+  className?: string; // 自定义类名
 }
 
 export function ColorPicker({
@@ -21,6 +22,7 @@ export function ColorPicker({
   showOpacity = true,
   visible = true,
   onVisibleChange,
+  className = '',
 }: ColorPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentColor, setCurrentColor] = useState(value);
@@ -161,7 +163,7 @@ export function ColorPicker({
   };
 
   return (
-    <div ref={pickerRef} className="relative">
+    <div ref={pickerRef} className={`relative ${className}`}>
       {/* 收起状态 - 触发输入框 */}
       <div
         className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg transition-colors"

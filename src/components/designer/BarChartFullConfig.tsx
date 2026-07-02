@@ -21,6 +21,7 @@ import {
   Move,
 } from 'lucide-react';
 import { CollapsibleSection } from './CollapsibleSection';
+import { ColorPicker } from '@/components/ui/color-picker';
 
 const PATTERNS = [
   { value: 'none', label: '无' },
@@ -107,8 +108,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
       <CollapsibleSection title="组件背景与边框" icon={<Palette size={11} className="text-gray-500" />} sectionId={`bar-bg-${compId}`}>
         <div className="flex items-center gap-1.5">
           <span className="text-[9px] text-gray-400 whitespace-nowrap">背景色</span>
-          <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={chartStyle.backgroundColor} onChange={(e) => updateChartStyle(compId, { backgroundColor: e.target.value })} />
-          <input type="text" className="designer-input flex-1" value={chartStyle.backgroundColor} onChange={(e) => updateChartStyle(compId, { backgroundColor: e.target.value })} />
+          <ColorPicker
+            value={chartStyle.backgroundColor}
+            onChange={(color: string, opacity?: number) => updateChartStyle(compId, { backgroundColor: color, backgroundOpacity: opacity ?? 1 })}
+            className="flex-1"
+          />
         </div>
         <div className="flex items-center gap-1">
           <span className="text-[9px] text-gray-400 whitespace-nowrap">透明</span>
@@ -137,7 +141,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
         </div>
         <div className="flex items-center gap-1">
           <span className="text-[9px] text-gray-400 whitespace-nowrap">边框色</span>
-          <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={chartStyle.borderColor || '#e5e7eb'} onChange={(e) => updateChartStyle(compId, { borderColor: e.target.value })} />
+          <ColorPicker
+            value={chartStyle.borderColor || '#e5e7eb'}
+            onChange={(color, opacity) => updateChartStyle(compId, { borderColor: color, borderOpacity: opacity ?? 1 })}
+            className="flex-1"
+          />
         </div>
       </CollapsibleSection>
 
@@ -173,7 +181,12 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
             <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.show !== false ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-            <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={gridConfig.color || '#e5e7eb'} onChange={(e) => updateGrid({ color: e.target.value })} /></div>
+            <ColorPicker
+              value={gridConfig.color || '#e5e7eb'}
+              onChange={(color, opacity) => updateGrid({ color, opacity: opacity ?? 1 })}
+              className="flex-1"
+            />
+          </div>
           <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
             <input type="number" className="designer-input w-full !pl-10" value={gridConfig.lineWidth || 1} onChange={(e) => updateGrid({ lineWidth: Number(e.target.value) })} min={0} max={5} /></div>
         </div>
@@ -191,7 +204,12 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
             <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.showVertical ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-            <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={gridConfig.verticalColor || gridConfig.color || '#e5e7eb'} onChange={(e) => updateGrid({ verticalColor: e.target.value })} /></div>
+            <ColorPicker
+              value={gridConfig.verticalColor || gridConfig.color || '#e5e7eb'}
+              onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
+              className="flex-1"
+            />
+          </div>
           <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
             <input type="number" className="designer-input w-full !pl-10" value={gridConfig.verticalLineWidth || gridConfig.lineWidth || 1} onChange={(e) => updateGrid({ verticalLineWidth: Number(e.target.value) })} min={0} max={5} /></div>
         </div>
@@ -235,7 +253,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
                   <div className="px-2 pb-2 space-y-1.5 border-t border-gray-100">
                     <div className="flex items-center gap-1 mt-2">
                       <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-                      <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={sColor} onChange={(e) => updateSeries(index, { color: e.target.value })} />
+                      <ColorPicker
+                        value={sColor}
+                        onChange={(color, opacity) => updateSeries(index, { color, opacity: opacity ?? 1 })}
+                        className="flex-1"
+                      />
                       {ss.color && <button className="text-[8px] text-gray-500 hover:text-blue-500" onClick={() => updateSeries(index, { color: undefined })}>重置</button>}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -248,7 +270,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
                       <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">边框</span>
                         <input type="number" className="designer-input w-full !pl-10" min="0" max="10" value={ss.borderWidth ?? 0} onChange={(e) => updateSeries(index, { borderWidth: Number(e.target.value) })} /></div>
                       <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">边框色</span>
-                        <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={ss.borderColor || '#000000'} onChange={(e) => updateSeries(index, { borderColor: e.target.value })} /></div>
+                        <ColorPicker
+                          value={ss.borderColor || '#000000'}
+                          onChange={(borderColor) => updateSeries(index, { borderColor })}
+                          className="flex-1"
+                        /></div>
                     </div>
                     <div className="flex items-center gap-1">
                       <span className="text-[9px] text-gray-400 whitespace-nowrap">透明度</span>
@@ -265,15 +291,20 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
                     </div>
                     <div className="flex items-center gap-1">
                       <span className="text-[9px] text-gray-400 whitespace-nowrap">背景色</span>
-                      <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={ss.patternBackgroundColor || sColor} onChange={(e) => updateSeries(index, { patternBackgroundColor: e.target.value })} />
-                      <span className="text-[9px] text-gray-400 whitespace-nowrap ml-1">透明</span>
-                      <input type="range" className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="0" max="1" step="0.05" value={ss.patternBackgroundOpacity ?? 1} onChange={(e) => updateSeries(index, { patternBackgroundOpacity: Number(e.target.value) })} />
-                      <span className="text-[9px] text-gray-500 w-8 text-right">{Math.round((ss.patternBackgroundOpacity ?? 1) * 100)}%</span>
+                      <ColorPicker
+                        value={ss.patternBackgroundColor || sColor}
+                        onChange={(patternBackgroundColor, opacity) => updateSeries(index, { patternBackgroundColor, patternBackgroundOpacity: opacity ?? 1 })}
+                        className="flex-1"
+                      />
                     </div>
                     {(ss.fillPattern || 'none') !== 'none' && (
                       <>
                         <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">前景色</span>
-                          <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={ss.patternForegroundColor || '#ffffff'} onChange={(e) => updateSeries(index, { patternForegroundColor: e.target.value })} /></div>
+                          <ColorPicker
+                            value={ss.patternForegroundColor || '#ffffff'}
+                            onChange={(patternForegroundColor) => updateSeries(index, { patternForegroundColor })}
+                            className="flex-1"
+                          /></div>
                         <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">图案大小</span>
                           <input type="range" className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer" min="4" max="20" step="1" value={ss.patternSize || 8} onChange={(e) => updateSeries(index, { patternSize: Number(e.target.value) })} />
                           <span className="text-[9px] text-gray-500 w-6 text-right">{ss.patternSize || 8}</span></div>
@@ -316,8 +347,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
               <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">字号</span>
                 <input type="number" className="designer-input w-full !pl-10" value={labelConfig.fontSize || 12} onChange={(e) => updateLabel({ fontSize: Number(e.target.value) || 12 })} min={8} max={24} /></div>
               <div className="flex items-center gap-1.5">
-                <input type="color" className="w-6 h-6 rounded cursor-pointer border border-gray-200" value={labelConfig.color || '#666666'} onChange={(e) => updateLabel({ color: e.target.value })} />
-                <input type="text" className="designer-input flex-1" value={labelConfig.color || '#666666'} onChange={(e) => updateLabel({ color: e.target.value })} />
+                <ColorPicker
+                  value={labelConfig.color || '#666666'}
+                  onChange={(color) => updateLabel({ color })}
+                  className="flex-1"
+                />
               </div>
             </div>
           </>
@@ -361,15 +395,21 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
               <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">字号</span>
                 <input type="number" className="designer-input w-full !pl-10" value={legendConfig.fontSize} onChange={(e) => updateLegend({ fontSize: Number(e.target.value) || 12 })} min={8} max={24} /></div>
               <div className="flex items-center gap-1.5">
-                <input type="color" className="w-6 h-6 rounded cursor-pointer border border-gray-200" value={legendConfig.color} onChange={(e) => updateLegend({ color: e.target.value })} />
-                <input type="text" className="designer-input flex-1" value={legendConfig.color} onChange={(e) => updateLegend({ color: e.target.value })} />
+                <ColorPicker
+                  value={legendConfig.color}
+                  onChange={(color) => updateLegend({ color })}
+                  className="flex-1"
+                />
               </div>
             </div>
             <div className="panel-section-title text-[10px] mt-2 mb-0.5">图例背景</div>
             <div className="grid grid-cols-2 gap-2">
               <div className="flex items-center gap-1.5">
-                <input type="color" className="w-6 h-6 rounded cursor-pointer border border-gray-200" value={legendConfig.backgroundColor || '#ffffff'} onChange={(e) => updateLegend({ backgroundColor: e.target.value })} />
-                <input type="text" className="designer-input flex-1" value={legendConfig.backgroundColor || '#ffffff'} onChange={(e) => updateLegend({ backgroundColor: e.target.value })} />
+                <ColorPicker
+                  value={legendConfig.backgroundColor || '#ffffff'}
+                  onChange={(color) => updateLegend({ backgroundColor: color })}
+                  className="flex-1"
+                />
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-[9px] text-gray-400 whitespace-nowrap">透明</span>
@@ -385,9 +425,11 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
                 <input type="number" className="designer-input w-full !pl-10" value={legendConfig.borderRadius || 4} onChange={(e) => updateLegend({ borderRadius: Number(e.target.value) })} min={0} max={20} /></div>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[9px] text-gray-400 whitespace-nowrap">边框色</span>
-              <input type="color" className="w-5 h-5 rounded cursor-pointer border border-gray-200" value={legendConfig.borderColor || '#e5e7eb'} onChange={(e) => updateLegend({ borderColor: e.target.value })} />
-              <input type="text" className="designer-input flex-1" value={legendConfig.borderColor || '#e5e7eb'} onChange={(e) => updateLegend({ borderColor: e.target.value })} />
+              <ColorPicker
+                value={legendConfig.borderColor || '#e5e7eb'}
+                onChange={(color) => updateLegend({ borderColor: color })}
+                className="flex-1"
+              />
             </div>
             <div className="panel-section-title text-[10px] mt-2 mb-0.5">图例内边距</div>
             <div className="grid grid-cols-2 gap-2">
