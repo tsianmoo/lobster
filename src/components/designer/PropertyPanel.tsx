@@ -1095,7 +1095,9 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
         <ColorPicker
           value={grid.horizontalColor || grid.color}
           opacity={grid.horizontalOpacity ?? grid.opacity ?? 1}
+          visible={grid.showHorizontal !== false}
           onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
+          onVisibleChange={(visible) => updateGrid({ showHorizontal: visible })}
         />
         <div className="flex gap-0.5">
           {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
@@ -1116,7 +1118,9 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
         <ColorPicker
           value={grid.verticalColor || grid.color}
           opacity={grid.verticalOpacity ?? grid.opacity ?? 1}
+          visible={grid.showVertical !== false}
           onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
+          onVisibleChange={(visible) => updateGrid({ showVertical: visible })}
         />
         <div className="flex gap-0.5">
           {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
