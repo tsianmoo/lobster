@@ -173,9 +173,8 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
         </div>
       </CollapsibleSection>
 
-      {/* ===== 4. 网格线样式 ===== */}
-      <CollapsibleSection title="网格线样式" icon={<Grid3x3 size={11} className="text-gray-500" />} sectionId={`bar-grid-${compId}`}>
-        <div className="panel-section-title text-[10px] mt-1 mb-0.5">横向网格线</div>
+      {/* ===== 4. 横向网格线 ===== */}
+      <CollapsibleSection title="横向网格线" icon={<Grid3x3 size={11} className="text-gray-500" />} sectionId={`bar-grid-h-${compId}`}>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
@@ -195,7 +194,10 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
             <option value="dotted">点线</option>
           </select>
         </div>
-        <div className="panel-section-title text-[10px] mt-2 mb-0.5">纵向网格线</div>
+      </CollapsibleSection>
+
+      {/* ===== 5. 纵向网格线 ===== */}
+      <CollapsibleSection title="纵向网格线" icon={<Grid3x3 size={11} className="text-gray-500" />} sectionId={`bar-grid-v-${compId}`}>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
