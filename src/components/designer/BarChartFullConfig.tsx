@@ -177,22 +177,22 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
       <CollapsibleSection title="网格线样式" icon={<Grid3x3 size={11} className="text-gray-500" />} sectionId={`bar-grid-${compId}`}>
         <div className="panel-section-title text-[10px] mt-1 mb-0.5">横向网格线</div>
         <div className="flex items-center justify-between"><span className="text-[10px] text-gray-500">显示</span>
-          <button className={`w-7 h-4 rounded-full transition-colors ${gridConfig.show !== false ? 'bg-blue-500' : 'bg-gray-300'}`} onClick={() => updateGrid({ show: !gridConfig.show })}>
-            <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.show !== false ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
+          <button className={`w-7 h-4 rounded-full transition-colors ${gridConfig.showHorizontal !== false ? 'bg-blue-500' : 'bg-gray-300'}`} onClick={() => updateGrid({ showHorizontal: gridConfig.showHorizontal === false ? true : false })}>
+            <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.showHorizontal !== false ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
-              value={gridConfig.color || '#e5e7eb'}
-              onChange={(color, opacity) => updateGrid({ color, opacity: opacity ?? 1 })}
+              value={gridConfig.horizontalColor || '#e5e7eb'}
+              onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
               className="flex-1"
             />
           </div>
           <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
-            <input type="number" className="designer-input w-full !pl-10" value={gridConfig.lineWidth || 1} onChange={(e) => updateGrid({ lineWidth: Number(e.target.value) })} min={0} max={5} /></div>
+            <input type="number" className="designer-input w-full !pl-10" value={gridConfig.horizontalLineWidth || 1} onChange={(e) => updateGrid({ horizontalLineWidth: Number(e.target.value) })} min={0} max={5} /></div>
         </div>
         <div className="relative">
           <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">线型</span>
-          <select className="designer-select w-full !pl-10" value={gridConfig.lineStyle || 'solid'} onChange={(e) => updateGrid({ lineStyle: e.target.value as any })}>
+          <select className="designer-select w-full !pl-10" value={gridConfig.horizontalLineStyle || 'solid'} onChange={(e) => updateGrid({ horizontalLineStyle: e.target.value as any })}>
             <option value="solid">实线</option>
             <option value="dashed">虚线</option>
             <option value="dotted">点线</option>
@@ -205,17 +205,17 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
-              value={gridConfig.verticalColor || gridConfig.color || '#e5e7eb'}
+              value={gridConfig.verticalColor || '#e5e7eb'}
               onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
               className="flex-1"
             />
           </div>
           <div className="relative"><span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
-            <input type="number" className="designer-input w-full !pl-10" value={gridConfig.verticalLineWidth || gridConfig.lineWidth || 1} onChange={(e) => updateGrid({ verticalLineWidth: Number(e.target.value) })} min={0} max={5} /></div>
+            <input type="number" className="designer-input w-full !pl-10" value={gridConfig.verticalLineWidth || 1} onChange={(e) => updateGrid({ verticalLineWidth: Number(e.target.value) })} min={0} max={5} /></div>
         </div>
         <div className="relative">
           <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">线型</span>
-          <select className="designer-select w-full !pl-10" value={gridConfig.verticalLineStyle || gridConfig.lineStyle || 'solid'} onChange={(e) => updateGrid({ verticalLineStyle: e.target.value as any })}>
+          <select className="designer-select w-full !pl-10" value={gridConfig.verticalLineStyle || 'solid'} onChange={(e) => updateGrid({ verticalLineStyle: e.target.value as any })}>
             <option value="solid">实线</option>
             <option value="dashed">虚线</option>
             <option value="dotted">点线</option>
