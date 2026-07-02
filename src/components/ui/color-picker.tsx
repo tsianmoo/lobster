@@ -37,6 +37,11 @@ export function ColorPicker({
   const [brightness, setBrightness] = useState(100);
   const pickerRef = useRef<HTMLDivElement>(null);
 
+  // 同步外部 visible prop 到内部状态
+  useEffect(() => {
+    setIsVisible(visible);
+  }, [visible]);
+
   // 预设颜色
   const recentColors = [
     '#F5F4F6', '#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF',
