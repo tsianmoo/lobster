@@ -55,39 +55,26 @@ interface ChartRendererProps {
 function getGridProps(grid: GridConfig) {
   if (!grid.show) return null;
   
-  // 检查是否启用独立模式
-  const hasIndependentConfig = grid.showHorizontal !== undefined || grid.showVertical !== undefined;
+  // 确定横向和纵向网格线的显示状态
+  const showHorizontal = grid.showHorizontal !== undefined ? grid.showHorizontal : true;
+  const showVertical = grid.showVertical !== undefined ? grid.showVertical : false;
   
-  if (hasIndependentConfig) {
-    // 独立模式：返回横向和纵向的独立配置
-    const horizontalDasharray = (grid.horizontalLineStyle || grid.lineStyle) === 'dashed' ? '6 4' : 
-                                 (grid.horizontalLineStyle || grid.lineStyle) === 'dotted' ? '2 3' : undefined;
-    const verticalDasharray = (grid.verticalLineStyle || grid.lineStyle) === 'dashed' ? '6 4' : 
-                               (grid.verticalLineStyle || grid.lineStyle) === 'dotted' ? '2 3' : undefined;
-    
-    return {
-      horizontal: grid.showHorizontal !== false ? {
-        stroke: grid.horizontalColor || grid.color,
-        strokeWidth: grid.horizontalLineWidth ?? grid.lineWidth,
-        strokeDasharray: horizontalDasharray,
-        strokeOpacity: grid.horizontalOpacity ?? grid.opacity ?? 1,
-      } : false,
-      vertical: grid.showVertical !== false ? {
-        stroke: grid.verticalColor || grid.color,
-        strokeWidth: grid.verticalLineWidth ?? grid.lineWidth,
-        strokeDasharray: verticalDasharray,
-        strokeOpacity: grid.verticalOpacity ?? grid.opacity ?? 1,
-      } : false,
-    };
-  }
+  // 使用横向网格线的样式作为主样式（如果有独立配置）
+  const color = grid.horizontalColor || grid.color || '#e5e7eb';
+  const lineWidth = grid.horizontalLineWidth ?? grid.lineWidth ?? 1;
+  const lineStyle = grid.horizontalLineStyle || grid.lineStyle || 'solid';
+  const opacity = grid.horizontalOpacity ?? grid.opacity ?? 1;
   
-  // 统一模式：使用原有逻辑
-  const dasharray = grid.lineStyle === 'dashed' ? '6 4' : grid.lineStyle === 'dotted' ? '2 3' : undefined;
+  // 转换线型为 dasharray
+  const dasharray = lineStyle === 'dashed' ? '6 4' : lineStyle === 'dotted' ? '2 3' : undefined;
+  
   return {
-    stroke: grid.color,
-    strokeWidth: grid.lineWidth,
+    horizontal: showHorizontal,
+    vertical: showVertical,
+    stroke: color,
+    strokeWidth: lineWidth,
     strokeDasharray: dasharray,
-    strokeOpacity: grid.opacity ?? 1,
+    strokeOpacity: opacity,
   };
 }
 
@@ -757,11 +744,7 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={margin} barGap={config.barGap} barCategoryGap={config.barGap}>
         {renderPatternDefs()}
-        {gridProps && (
-          typeof gridProps.horizontal === 'object' || typeof gridProps.vertical === 'object'
-            ? <CartesianGrid horizontal={gridProps.horizontal || false} vertical={gridProps.vertical || false} />
-            : <CartesianGrid {...gridProps} />
-        )}
+        {gridProps && <CartesianGrid {...gridProps} />}
         {axisConfig.showXAxis && (
           <XAxis
             dataKey={xAxisKey}
@@ -897,11 +880,7 @@ function LineChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data} margin={margin}>
-        {gridProps && (
-          typeof gridProps.horizontal === 'object' || typeof gridProps.vertical === 'object'
-            ? <CartesianGrid horizontal={gridProps.horizontal || false} vertical={gridProps.vertical || false} />
-            : <CartesianGrid {...gridProps} />
-        )}
+        {gridProps && <CartesianGrid {...gridProps} />}
         {axisConfig.showXAxis && (
           <XAxis
             dataKey={xAxisKey}
@@ -1006,11 +985,7 @@ function AreaChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
   return (
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data} margin={margin}>
-        {gridProps && (
-          typeof gridProps.horizontal === 'object' || typeof gridProps.vertical === 'object'
-            ? <CartesianGrid horizontal={gridProps.horizontal || false} vertical={gridProps.vertical || false} />
-            : <CartesianGrid {...gridProps} />
-        )}
+        {gridProps && <CartesianGrid {...gridProps} />}
         {axisConfig.showXAxis && (
           <XAxis
             dataKey={xAxisKey}
@@ -1310,11 +1285,7 @@ function StackedBarChartRenderer({ config, axisConfig, data, overrideXAxisKey, o
   return (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={margin}>
-        {gridProps && (
-          typeof gridProps.horizontal === 'object' || typeof gridProps.vertical === 'object'
-            ? <CartesianGrid horizontal={gridProps.horizontal || false} vertical={gridProps.vertical || false} />
-            : <CartesianGrid {...gridProps} />
-        )}
+        {gridProps && <CartesianGrid {...gridProps} />}
         {axisConfig.showXAxis && (
           <XAxis
             dataKey={xAxisKey}
