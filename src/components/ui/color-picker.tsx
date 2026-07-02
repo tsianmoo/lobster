@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { X, Droplet, Palette } from 'lucide-react';
+import { X, Droplet, Palette, Eye, EyeOff } from 'lucide-react';
 
 interface ColorPickerProps {
   value: string; // 颜色值，如 #F5F4F6
@@ -9,6 +9,8 @@ interface ColorPickerProps {
   onChange: (color: string, opacity?: number) => void;
   label?: string; // 标签文字，如 "填充"
   showOpacity?: boolean; // 是否显示透明度
+  visible?: boolean; // 是否可见
+  onVisibleChange?: (visible: boolean) => void; // 可见性变化回调
 }
 
 export function ColorPicker({
@@ -17,10 +19,13 @@ export function ColorPicker({
   onChange,
   label = '填充',
   showOpacity = true,
+  visible = true,
+  onVisibleChange,
 }: ColorPickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentColor, setCurrentColor] = useState(value);
   const [currentOpacity, setCurrentOpacity] = useState(opacity);
+  const [isVisible, setIsVisible] = useState(visible);
   const [colorMode, setColorMode] = useState<'solid' | 'gradient' | 'pattern'>('solid');
   const [activeTab, setActiveTab] = useState<'document' | 'common'>('document');
   const [hexValue, setHexValue] = useState(value.replace('#', ''));
@@ -147,6 +152,14 @@ export function ColorPicker({
     }
   };
 
+  // 处理可见性切换
+  const handleVisibleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const newVisible = !isVisible;
+    setIsVisible(newVisible);
+    onVisibleChange?.(newVisible);
+  };
+
   return (
     <div ref={pickerRef} className="relative">
       {/* 收起状态 - 触发输入框 */}
@@ -174,7 +187,7 @@ export function ColorPicker({
           value={hexValue}
           onChange={handleHexInputChange}
           onClick={(e) => e.stopPropagation()}
-          className="flex-1 text-sm font-medium text-gray-700 bg-transparent outline-none border-none min-w-0"
+          className="flex-1 text-xs font-normal text-gray-700 bg-transparent outline-none border-none min-w-0"
           placeholder="FFFFFF"
           maxLength={6}
         />
@@ -186,11 +199,24 @@ export function ColorPicker({
             value={`${Math.round(currentOpacity * 100)}%`}
             onChange={handleOpacityInputChange}
             onClick={(e) => e.stopPropagation()}
-            className="w-14 text-sm font-medium text-gray-700 bg-transparent outline-none border-none text-right"
+            className="w-12 text-xs font-normal text-gray-700 bg-transparent outline-none border-none text-right"
             placeholder="100%"
             maxLength={4}
           />
         )}
+        
+        {/* 眼睛图标 - 控制可见性 */}
+        <button
+          onClick={handleVisibleToggle}
+          className="flex-shrink-0 p-1 hover:bg-gray-200 rounded transition-colors"
+          title={isVisible ? '隐藏' : '显示'}
+        >
+          {isVisible ? (
+            <Eye className="w-3.5 h-3.5 text-gray-500" />
+          ) : (
+            <EyeOff className="w-3.5 h-3.5 text-gray-400" />
+          )}
+        </button>
       </div>
 
       {/* 展开状态 - 颜色选择器面板 */}
