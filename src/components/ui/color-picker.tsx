@@ -118,38 +118,80 @@ export function ColorPicker({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // 处理颜色值手动输入
+  const handleHexInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputValue = e.target.value.replace('#', '').toUpperCase();
+    setHexValue(inputValue);
+    
+    // 验证是否为有效的6位十六进制颜色
+    if (inputValue.length === 6 && /^[0-9A-Fa-f]{6}$/.test(inputValue)) {
+      const fullHex = '#' + inputValue;
+      setCurrentColor(fullHex);
+      const rgb = hexToRgb(fullHex);
+      setRgbValue({ ...rgb, a: Math.round(currentOpacity * 100) });
+      onChange(fullHex, currentOpacity);
+    }
+  };
+
+  // 处理透明度手动输入
+  const handleOpacityInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputValue = e.target.value.replace('%', '');
+    const numValue = parseInt(inputValue, 10);
+    
+    // 验证范围 0-100
+    if (!isNaN(numValue) && numValue >= 0 && numValue <= 100) {
+      const newOpacity = numValue / 100;
+      setCurrentOpacity(newOpacity);
+      setRgbValue({ ...rgbValue, a: numValue });
+      onChange(currentColor, newOpacity);
+    }
+  };
+
   return (
     <div ref={pickerRef} className="relative">
       {/* 收起状态 - 触发输入框 */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+      <div
+        className="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg transition-colors"
         style={{
           background: isOpen ? '#F9FAFB' : '#F3F4F6',
           border: '1px solid #E5E7EB',
         }}
       >
-        {/* 左侧颜色方块 */}
-        <div
-          className="w-5 h-5 rounded border border-gray-300"
+        {/* 左侧颜色方块 - 点击打开选择器 */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-5 h-5 rounded border border-gray-300 flex-shrink-0 hover:border-gray-400 transition-colors"
           style={{
             background: currentColor,
             opacity: currentOpacity,
           }}
+          title="点击选择颜色"
         />
         
-        {/* 中间颜色值 */}
-        <span className="text-sm font-medium text-gray-700">
-          {hexValue}
-        </span>
+        {/* 中间颜色值 - 支持手动输入 */}
+        <input
+          type="text"
+          value={hexValue}
+          onChange={handleHexInputChange}
+          onClick={(e) => e.stopPropagation()}
+          className="flex-1 text-sm font-medium text-gray-700 bg-transparent outline-none border-none min-w-0"
+          placeholder="FFFFFF"
+          maxLength={6}
+        />
         
-        {/* 右侧透明度 */}
+        {/* 右侧透明度 - 支持手动输入 */}
         {showOpacity && (
-          <span className="text-sm font-medium text-gray-700">
-            {Math.round(currentOpacity * 100)}%
-          </span>
+          <input
+            type="text"
+            value={`${Math.round(currentOpacity * 100)}%`}
+            onChange={handleOpacityInputChange}
+            onClick={(e) => e.stopPropagation()}
+            className="w-14 text-sm font-medium text-gray-700 bg-transparent outline-none border-none text-right"
+            placeholder="100%"
+            maxLength={4}
+          />
         )}
-      </button>
+      </div>
 
       {/* 展开状态 - 颜色选择器面板 */}
       {isOpen && (
