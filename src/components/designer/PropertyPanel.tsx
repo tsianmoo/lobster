@@ -1070,7 +1070,6 @@ function StyleTab({ component }: { component: NonNullable<ReturnType<typeof useD
 function ChartGridConfig({ component }: { component: NonNullable<ReturnType<typeof useDesignerStore.getState>['components'][number]> }) {
   const config = component.config as BarChartConfig | LineChartConfig | AreaChartConfig | RadarChartConfig;
   const updateConfig = useDesignerStore((s) => s.updateComponentConfig);
-  const [independentMode, setIndependentMode] = useState(false);
   
   const grid = config.gridConfig || { 
     show: true, 
@@ -1088,218 +1087,6 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
 
   const lineStyleLabels: Record<GridConfig['lineStyle'], string> = { solid: '实线', dashed: '虚线', dotted: '点线' };
 
-  // 统一设置
-  const renderUnifiedSettings = () => (
-    <>
-      <div className="flex items-center gap-1">
-        <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-        <input
-          type="color"
-          value={grid.color}
-          onChange={(e) => updateGrid({ color: e.target.value })}
-          className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer"
-        />
-        <input
-          type="text"
-          value={grid.color}
-          onChange={(e) => updateGrid({ color: e.target.value })}
-          className="designer-input flex-1 font-mono"
-        />
-      </div>
-
-      <div className="grid grid-cols-2 gap-1.5">
-        <div className="relative">
-          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
-          <input
-            type="number"
-            className="designer-input w-full !pl-10"
-            min="0.5"
-            max="4"
-            step="0.5"
-            value={grid.lineWidth}
-            onChange={(e) => updateGrid({ lineWidth: Number(e.target.value) })}
-          />
-        </div>
-        <div className="relative">
-          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
-          <input
-            type="number"
-            className="designer-input w-full !pl-10"
-            min="0"
-            max="100"
-            value={Math.round((grid.opacity ?? 1) * 100)}
-            onChange={(e) => updateGrid({ opacity: Number(e.target.value) / 100 })}
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-0.5">
-        <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
-        <div className="flex gap-0.5 flex-1">
-          {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-            <button
-              key={style}
-              onClick={() => updateGrid({ lineStyle: style })}
-              className={`flex-1 h-5 rounded text-[9px] ${
-                grid.lineStyle === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              {lineStyleLabels[style]}
-            </button>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-
-  // 独立设置 - 横向网格
-  const renderHorizontalSettings = () => (
-    <div className="space-y-1.5 pt-2 border-t border-gray-100">
-      <div className="text-[9px] text-gray-500 font-medium">横向网格线</div>
-      <div className="flex items-center justify-between">
-        <span className="text-[9px] text-gray-400">显示</span>
-        <button
-          onClick={() => updateGrid({ showHorizontal: !grid.showHorizontal })}
-          className="w-7 h-4 rounded-full relative transition-colors"
-          style={{ background: grid.showHorizontal !== false ? '#3b82f6' : '#d1d5db' }}
-        >
-          <span
-            className="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-transform"
-            style={{ transform: grid.showHorizontal !== false ? 'translateX(14px)' : 'translateX(2px)' }}
-          />
-        </button>
-      </div>
-      {grid.showHorizontal !== false && (
-        <>
-          <div className="flex items-center gap-1">
-            <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-            <input
-              type="color"
-              value={grid.horizontalColor || grid.color}
-              onChange={(e) => updateGrid({ horizontalColor: e.target.value })}
-              className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-1.5">
-            <div className="relative">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
-              <input
-                type="number"
-                className="designer-input w-full !pl-10"
-                min="0.5"
-                max="4"
-                step="0.5"
-                value={grid.horizontalLineWidth ?? grid.lineWidth}
-                onChange={(e) => updateGrid({ horizontalLineWidth: Number(e.target.value) })}
-              />
-            </div>
-            <div className="relative">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
-              <input
-                type="number"
-                className="designer-input w-full !pl-10"
-                min="0"
-                max="100"
-                value={Math.round((grid.horizontalOpacity ?? grid.opacity ?? 1) * 100)}
-                onChange={(e) => updateGrid({ horizontalOpacity: Number(e.target.value) / 100 })}
-              />
-            </div>
-          </div>
-          <div className="flex items-center gap-0.5">
-            <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
-            <div className="flex gap-0.5 flex-1">
-              {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-                <button
-                  key={style}
-                  onClick={() => updateGrid({ horizontalLineStyle: style })}
-                  className={`flex-1 h-5 rounded text-[9px] ${
-                    (grid.horizontalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
-                >
-                  {lineStyleLabels[style]}
-                </button>
-              ))}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
-
-  // 独立设置 - 纵向网格
-  const renderVerticalSettings = () => (
-    <div className="space-y-1.5 pt-2 border-t border-gray-100">
-      <div className="text-[9px] text-gray-500 font-medium">纵向网格线</div>
-      <div className="flex items-center justify-between">
-        <span className="text-[9px] text-gray-400">显示</span>
-        <button
-          onClick={() => updateGrid({ showVertical: !grid.showVertical })}
-          className="w-7 h-4 rounded-full relative transition-colors"
-          style={{ background: grid.showVertical !== false ? '#3b82f6' : '#d1d5db' }}
-        >
-          <span
-            className="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-transform"
-            style={{ transform: grid.showVertical !== false ? 'translateX(14px)' : 'translateX(2px)' }}
-          />
-        </button>
-      </div>
-      {grid.showVertical !== false && (
-        <>
-          <div className="flex items-center gap-1">
-            <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-            <input
-              type="color"
-              value={grid.verticalColor || grid.color}
-              onChange={(e) => updateGrid({ verticalColor: e.target.value })}
-              className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-1.5">
-            <div className="relative">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
-              <input
-                type="number"
-                className="designer-input w-full !pl-10"
-                min="0.5"
-                max="4"
-                step="0.5"
-                value={grid.verticalLineWidth ?? grid.lineWidth}
-                onChange={(e) => updateGrid({ verticalLineWidth: Number(e.target.value) })}
-              />
-            </div>
-            <div className="relative">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
-              <input
-                type="number"
-                className="designer-input w-full !pl-10"
-                min="0"
-                max="100"
-                value={Math.round((grid.verticalOpacity ?? grid.opacity ?? 1) * 100)}
-                onChange={(e) => updateGrid({ verticalOpacity: Number(e.target.value) / 100 })}
-              />
-            </div>
-          </div>
-          <div className="flex items-center gap-0.5">
-            <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
-            <div className="flex gap-0.5 flex-1">
-              {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-                <button
-                  key={style}
-                  onClick={() => updateGrid({ verticalLineStyle: style })}
-                  className={`flex-1 h-5 rounded text-[9px] ${
-                    (grid.verticalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
-                >
-                  {lineStyleLabels[style]}
-                </button>
-              ))}
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
-
   return (
     <div className="panel-section">
       <div className="panel-section-title flex items-center gap-1">
@@ -1307,46 +1094,111 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
         图表网格
       </div>
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] text-gray-500">显示网格</span>
-          <button
-            onClick={() => updateGrid({ show: !grid.show })}
-            className="w-7 h-4 rounded-full relative transition-colors"
-            style={{ background: grid.show ? '#3b82f6' : '#d1d5db' }}
-          >
-            <span
-              className="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-transform"
-              style={{ transform: grid.show ? 'translateX(14px)' : 'translateX(2px)' }}
+        {/* 横向网格线 */}
+        <div className="text-[9px] text-gray-500 font-medium">横向网格线</div>
+        <div className="flex items-center gap-1">
+          <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
+          <input
+            type="color"
+            value={grid.horizontalColor || grid.color}
+            onChange={(e) => updateGrid({ horizontalColor: e.target.value })}
+            className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer"
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-1.5">
+          <div className="relative">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
+            <input
+              type="number"
+              className="designer-input w-full !pl-10"
+              min="0.5"
+              max="4"
+              step="0.5"
+              value={grid.horizontalLineWidth ?? grid.lineWidth}
+              onChange={(e) => updateGrid({ horizontalLineWidth: Number(e.target.value) })}
             />
-          </button>
+          </div>
+          <div className="relative">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
+            <input
+              type="number"
+              className="designer-input w-full !pl-10"
+              min="0"
+              max="100"
+              value={Math.round((grid.horizontalOpacity ?? grid.opacity ?? 1) * 100)}
+              onChange={(e) => updateGrid({ horizontalOpacity: Number(e.target.value) / 100 })}
+            />
+          </div>
+        </div>
+        <div className="flex items-center gap-0.5">
+          <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
+          <div className="flex gap-0.5 flex-1">
+            {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
+              <button
+                key={style}
+                onClick={() => updateGrid({ horizontalLineStyle: style })}
+                className={`flex-1 h-5 rounded text-[9px] ${
+                  (grid.horizontalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {lineStyleLabels[style]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {grid.show && (
-          <>
-            <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-              <span className="text-[9px] text-gray-500">独立设置横纵网格</span>
+        {/* 纵向网格线 */}
+        <div className="text-[9px] text-gray-500 font-medium pt-2 border-t border-gray-100">纵向网格线</div>
+        <div className="flex items-center gap-1">
+          <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
+          <input
+            type="color"
+            value={grid.verticalColor || grid.color}
+            onChange={(e) => updateGrid({ verticalColor: e.target.value })}
+            className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer"
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-1.5">
+          <div className="relative">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">粗细</span>
+            <input
+              type="number"
+              className="designer-input w-full !pl-10"
+              min="0.5"
+              max="4"
+              step="0.5"
+              value={grid.verticalLineWidth ?? grid.lineWidth}
+              onChange={(e) => updateGrid({ verticalLineWidth: Number(e.target.value) })}
+            />
+          </div>
+          <div className="relative">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">透明</span>
+            <input
+              type="number"
+              className="designer-input w-full !pl-10"
+              min="0"
+              max="100"
+              value={Math.round((grid.verticalOpacity ?? grid.opacity ?? 1) * 100)}
+              onChange={(e) => updateGrid({ verticalOpacity: Number(e.target.value) / 100 })}
+            />
+          </div>
+        </div>
+        <div className="flex items-center gap-0.5">
+          <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
+          <div className="flex gap-0.5 flex-1">
+            {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
               <button
-                onClick={() => setIndependentMode(!independentMode)}
-                className="w-7 h-4 rounded-full relative transition-colors"
-                style={{ background: independentMode ? '#3b82f6' : '#d1d5db' }}
+                key={style}
+                onClick={() => updateGrid({ verticalLineStyle: style })}
+                className={`flex-1 h-5 rounded text-[9px] ${
+                  (grid.verticalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
               >
-                <span
-                  className="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-transform"
-                  style={{ transform: independentMode ? 'translateX(14px)' : 'translateX(2px)' }}
-                />
+                {lineStyleLabels[style]}
               </button>
-            </div>
-
-            {independentMode ? (
-              <>
-                {renderHorizontalSettings()}
-                {renderVerticalSettings()}
-              </>
-            ) : (
-              renderUnifiedSettings()
-            )}
-          </>
-        )}
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
