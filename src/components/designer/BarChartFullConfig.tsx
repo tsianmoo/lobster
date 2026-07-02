@@ -176,9 +176,6 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
       {/* ===== 4. 网格线样式 ===== */}
       <CollapsibleSection title="网格线样式" icon={<Grid3x3 size={11} className="text-gray-500" />} sectionId={`bar-grid-${compId}`}>
         <div className="panel-section-title text-[10px] mt-1 mb-0.5">横向网格线</div>
-        <div className="flex items-center justify-between"><span className="text-[10px] text-gray-500">显示</span>
-          <button className={`w-7 h-4 rounded-full transition-colors ${gridConfig.showHorizontal !== false ? 'bg-blue-500' : 'bg-gray-300'}`} onClick={() => updateGrid({ showHorizontal: gridConfig.showHorizontal === false ? true : false })}>
-            <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.showHorizontal !== false ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
@@ -199,9 +196,6 @@ export function BarChartFullConfig({ component }: { component: Comp }) {
           </select>
         </div>
         <div className="panel-section-title text-[10px] mt-2 mb-0.5">纵向网格线</div>
-        <div className="flex items-center justify-between"><span className="text-[10px] text-gray-500">显示</span>
-          <button className={`w-7 h-4 rounded-full transition-colors ${gridConfig.showVertical ? 'bg-blue-500' : 'bg-gray-300'}`} onClick={() => updateGrid({ showVertical: !gridConfig.showVertical })}>
-            <div className={`w-3 h-3 rounded-full bg-white transition-transform ${gridConfig.showVertical ? 'translate-x-3.5' : 'translate-x-0.5'}`} /></button></div>
         <div className="grid grid-cols-2 gap-1.5">
           <div className="flex items-center gap-1"><span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
             <ColorPicker
