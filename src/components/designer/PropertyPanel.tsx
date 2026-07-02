@@ -1092,58 +1092,44 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
       <div className="space-y-1.5">
         {/* 横向网格线 */}
         <div className="text-[9px] text-gray-500 font-medium">横向网格线</div>
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-          <ColorPicker
-            value={grid.horizontalColor || grid.color}
-            opacity={grid.horizontalOpacity ?? grid.opacity ?? 1}
-            onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
-            className="flex-1"
-          />
-        </div>
-        <div className="flex items-center gap-0.5">
-          <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
-          <div className="flex gap-0.5 flex-1">
-            {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-              <button
-                key={style}
-                onClick={() => updateGrid({ horizontalLineStyle: style })}
-                className={`flex-1 h-5 rounded text-[9px] ${
-                  (grid.horizontalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-              >
-                {lineStyleLabels[style]}
-              </button>
-            ))}
-          </div>
+        <ColorPicker
+          value={grid.horizontalColor || grid.color}
+          opacity={grid.horizontalOpacity ?? grid.opacity ?? 1}
+          onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
+        />
+        <div className="flex gap-0.5">
+          {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
+            <button
+              key={style}
+              onClick={() => updateGrid({ horizontalLineStyle: style })}
+              className={`flex-1 h-5 rounded text-[9px] ${
+                (grid.horizontalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {lineStyleLabels[style]}
+            </button>
+          ))}
         </div>
 
         {/* 纵向网格线 */}
         <div className="text-[9px] text-gray-500 font-medium pt-2 border-t border-gray-100">纵向网格线</div>
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] text-gray-400 whitespace-nowrap">颜色</span>
-          <ColorPicker
-            value={grid.verticalColor || grid.color}
-            opacity={grid.verticalOpacity ?? grid.opacity ?? 1}
-            onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
-            className="flex-1"
-          />
-        </div>
-        <div className="flex items-center gap-0.5">
-          <span className="text-[9px] text-gray-400 whitespace-nowrap">样式</span>
-          <div className="flex gap-0.5 flex-1">
-            {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-              <button
-                key={style}
-                onClick={() => updateGrid({ verticalLineStyle: style })}
-                className={`flex-1 h-5 rounded text-[9px] ${
-                  (grid.verticalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-              >
-                {lineStyleLabels[style]}
-              </button>
-            ))}
-          </div>
+        <ColorPicker
+          value={grid.verticalColor || grid.color}
+          opacity={grid.verticalOpacity ?? grid.opacity ?? 1}
+          onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
+        />
+        <div className="flex gap-0.5">
+          {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
+            <button
+              key={style}
+              onClick={() => updateGrid({ verticalLineStyle: style })}
+              className={`flex-1 h-5 rounded text-[9px] ${
+                (grid.verticalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {lineStyleLabels[style]}
+            </button>
+          ))}
         </div>
       </div>
     </div>
