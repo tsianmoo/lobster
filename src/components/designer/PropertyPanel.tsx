@@ -1082,13 +1082,23 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
   };
 
   const updateGrid = (partial: Partial<GridConfig>) => {
-    updateConfig(component.id, { ...config, gridConfig: { ...grid, ...partial } } as typeof config);
+    const currentGrid = config.gridConfig || { 
+      show: true, 
+      color: '#d0d0d0', 
+      lineWidth: 0.5, 
+      lineStyle: 'dashed' as const, 
+      opacity: 0.3,
+      showHorizontal: true,
+      showVertical: true
+    };
+    updateConfig(component.id, { ...config, gridConfig: { ...currentGrid, ...partial } } as typeof config);
   };
 
   const lineStyleLabels: Record<GridConfig['lineStyle'], string> = { solid: '实线', dashed: '虚线', dotted: '点线' };
 
   return (
     <div className="panel-section">
+      <div className="text-[11px] font-medium text-gray-700 mb-2">网格线配置</div>
       <div className="space-y-1.5">
         {/* 显示开关 */}
         <div className="flex items-center gap-3">
