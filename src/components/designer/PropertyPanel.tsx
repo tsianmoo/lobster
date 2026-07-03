@@ -1134,7 +1134,6 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
         <ColorPicker
           value={grid.color}
           opacity={grid.opacity ?? 1}
-          visible={true}
           onChange={(color, opacity) => updateGrid({ color, opacity: opacity ?? 1 })}
         />
 

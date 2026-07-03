@@ -212,18 +212,20 @@ export function ColorPicker({
           />
         )}
         
-        {/* 眼睛图标 - 控制可见性 */}
-        <button
-          onClick={handleVisibleToggle}
-          className="flex-shrink-0 p-1 hover:bg-gray-200 rounded transition-colors"
-          title={isVisible ? '隐藏' : '显示'}
-        >
-          {isVisible ? (
-            <Eye className="w-3.5 h-3.5 text-gray-500" />
-          ) : (
-            <EyeOff className="w-3.5 h-3.5 text-gray-400" />
-          )}
-        </button>
+        {/* 眼睛图标 - 仅在提供了 onVisibleChange 回调时显示 */}
+        {onVisibleChange && (
+          <button
+            onClick={handleVisibleToggle}
+            className="flex-shrink-0 p-1 hover:bg-gray-200 rounded transition-colors"
+            title={isVisible ? '隐藏' : '显示'}
+          >
+            {isVisible ? (
+              <Eye className="w-3.5 h-3.5 text-gray-500" />
+            ) : (
+              <EyeOff className="w-3.5 h-3.5 text-gray-400" />
+            )}
+          </button>
+        )}
       </div>
 
       {/* 展开状态 - 颜色选择器面板 */}
