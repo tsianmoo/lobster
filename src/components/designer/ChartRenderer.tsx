@@ -53,9 +53,9 @@ interface ChartRendererProps {
 }
 
 function getGridProps(grid: GridConfig) {
-  // 确定横向和纵向网格线的显示状态（默认显示横向，不显示纵向）
+  // 确定横向和纵向网格线的显示状态（默认都显示）
   const showHorizontal = grid.showHorizontal !== undefined ? grid.showHorizontal : (grid.show !== false);
-  const showVertical = grid.showVertical !== undefined ? grid.showVertical : false;
+  const showVertical = grid.showVertical !== undefined ? grid.showVertical : (grid.show !== false);
   
   // 如果都不显示，返回 null
   if (!showHorizontal && !showVertical) return null;
