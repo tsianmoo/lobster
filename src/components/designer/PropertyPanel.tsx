@@ -1090,51 +1090,37 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
   return (
     <div className="panel-section">
       <div className="space-y-1.5">
-        {/* 横向网格线 */}
-        <div className="text-[9px] text-gray-500 font-medium">横向网格线</div>
-        <ColorPicker
-          value={grid.horizontalColor || grid.color}
-          opacity={grid.horizontalOpacity ?? grid.opacity ?? 1}
-          visible={grid.showHorizontal !== false}
-          onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
-          onVisibleChange={(visible) => updateGrid({ showHorizontal: visible })}
-        />
-        <div className="flex items-center gap-1">
-          <span className="text-[9px] text-gray-500">粗细:</span>
-          <input
-            type="range"
-            min="0.5"
-            max="5"
-            step="0.5"
-            value={grid.horizontalLineWidth ?? grid.lineWidth ?? 1}
-            onChange={(e) => updateGrid({ horizontalLineWidth: parseFloat(e.target.value) })}
-            className="flex-1 h-1"
-          />
-          <span className="text-[9px] text-gray-500 w-6">{grid.horizontalLineWidth ?? grid.lineWidth ?? 1}px</span>
-        </div>
-        <div className="flex gap-0.5">
-          {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
-            <button
-              key={style}
-              onClick={() => updateGrid({ horizontalLineStyle: style })}
-              className={`flex-1 h-5 rounded text-[9px] ${
-                (grid.horizontalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              {lineStyleLabels[style]}
-            </button>
-          ))}
+        {/* 显示开关 */}
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={grid.showHorizontal !== false}
+              onChange={(e) => updateGrid({ showHorizontal: e.target.checked })}
+              className="w-3 h-3"
+            />
+            <span className="text-[9px] text-gray-600">显示横向</span>
+          </label>
+          <label className="flex items-center gap-1 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={grid.showVertical !== false}
+              onChange={(e) => updateGrid({ showVertical: e.target.checked })}
+              className="w-3 h-3"
+            />
+            <span className="text-[9px] text-gray-600">显示纵向</span>
+          </label>
         </div>
 
-        {/* 纵向网格线 */}
-        <div className="text-[9px] text-gray-500 font-medium pt-2 border-t border-gray-100">纵向网格线</div>
+        {/* 统一颜色配置 */}
         <ColorPicker
-          value={grid.verticalColor || grid.color}
-          opacity={grid.verticalOpacity ?? grid.opacity ?? 1}
-          visible={grid.showVertical !== false}
-          onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
-          onVisibleChange={(visible) => updateGrid({ showVertical: visible })}
+          value={grid.color}
+          opacity={grid.opacity ?? 1}
+          visible={true}
+          onChange={(color, opacity) => updateGrid({ color, opacity: opacity ?? 1 })}
         />
+
+        {/* 粗细配置 */}
         <div className="flex items-center gap-1">
           <span className="text-[9px] text-gray-500">粗细:</span>
           <input
@@ -1142,19 +1128,21 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
             min="0.5"
             max="5"
             step="0.5"
-            value={grid.verticalLineWidth ?? grid.lineWidth ?? 1}
-            onChange={(e) => updateGrid({ verticalLineWidth: parseFloat(e.target.value) })}
+            value={grid.lineWidth ?? 1}
+            onChange={(e) => updateGrid({ lineWidth: parseFloat(e.target.value) })}
             className="flex-1 h-1"
           />
-          <span className="text-[9px] text-gray-500 w-6">{grid.verticalLineWidth ?? grid.lineWidth ?? 1}px</span>
+          <span className="text-[9px] text-gray-500 w-6">{grid.lineWidth ?? 1}px</span>
         </div>
+
+        {/* 样式配置 */}
         <div className="flex gap-0.5">
           {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
             <button
               key={style}
-              onClick={() => updateGrid({ verticalLineStyle: style })}
+              onClick={() => updateGrid({ lineStyle: style })}
               className={`flex-1 h-5 rounded text-[9px] ${
-                (grid.verticalLineStyle || grid.lineStyle) === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                grid.lineStyle === style ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }`}
             >
               {lineStyleLabels[style]}
