@@ -1099,6 +1099,19 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
           onChange={(color, opacity) => updateGrid({ horizontalColor: color, horizontalOpacity: opacity ?? 1 })}
           onVisibleChange={(visible) => updateGrid({ showHorizontal: visible })}
         />
+        <div className="flex items-center gap-1">
+          <span className="text-[9px] text-gray-500">粗细:</span>
+          <input
+            type="range"
+            min="0.5"
+            max="5"
+            step="0.5"
+            value={grid.horizontalLineWidth ?? grid.lineWidth ?? 1}
+            onChange={(e) => updateGrid({ horizontalLineWidth: parseFloat(e.target.value) })}
+            className="flex-1 h-1"
+          />
+          <span className="text-[9px] text-gray-500 w-6">{grid.horizontalLineWidth ?? grid.lineWidth ?? 1}px</span>
+        </div>
         <div className="flex gap-0.5">
           {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
             <button
@@ -1122,6 +1135,19 @@ function ChartGridConfig({ component }: { component: NonNullable<ReturnType<type
           onChange={(color, opacity) => updateGrid({ verticalColor: color, verticalOpacity: opacity ?? 1 })}
           onVisibleChange={(visible) => updateGrid({ showVertical: visible })}
         />
+        <div className="flex items-center gap-1">
+          <span className="text-[9px] text-gray-500">粗细:</span>
+          <input
+            type="range"
+            min="0.5"
+            max="5"
+            step="0.5"
+            value={grid.verticalLineWidth ?? grid.lineWidth ?? 1}
+            onChange={(e) => updateGrid({ verticalLineWidth: parseFloat(e.target.value) })}
+            className="flex-1 h-1"
+          />
+          <span className="text-[9px] text-gray-500 w-6">{grid.verticalLineWidth ?? grid.lineWidth ?? 1}px</span>
+        </div>
         <div className="flex gap-0.5">
           {(Object.keys(lineStyleLabels) as GridConfig['lineStyle'][]).map((style) => (
             <button
