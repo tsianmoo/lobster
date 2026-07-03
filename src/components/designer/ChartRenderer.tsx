@@ -56,46 +56,24 @@ function getGridProps(grid: GridConfig) {
   // 确定横向和纵向网格线的显示状态（默认都显示）
   const showHorizontal = grid.showHorizontal !== undefined ? grid.showHorizontal : (grid.show !== false);
   const showVertical = grid.showVertical !== undefined ? grid.showVertical : (grid.show !== false);
-  
+
   // 如果都不显示，返回 null
   if (!showHorizontal && !showVertical) return null;
-  
-  // 统一配置（优先使用）
-  const unifiedColor = grid.color || '#e5e7eb';
-  const unifiedLineWidth = grid.lineWidth ?? 1;
-  const unifiedLineStyle = grid.lineStyle || 'solid';
-  const unifiedOpacity = grid.opacity ?? 1;
-  const unifiedDasharray = unifiedLineStyle === 'dashed' ? '6 4' : unifiedLineStyle === 'dotted' ? '2 3' : undefined;
-  
-  // 横向网格线配置（优先使用统一配置，回退到独立配置）
-  const horizontalColor = grid.horizontalColor || unifiedColor;
-  const horizontalLineWidth = grid.horizontalLineWidth ?? unifiedLineWidth;
-  const horizontalLineStyle = grid.horizontalLineStyle || unifiedLineStyle;
-  const horizontalOpacity = grid.horizontalOpacity ?? unifiedOpacity;
-  const horizontalDasharray = horizontalLineStyle === 'dashed' ? '6 4' : horizontalLineStyle === 'dotted' ? '2 3' : undefined;
-  
-  // 纵向网格线配置（优先使用统一配置，回退到独立配置）
-  const verticalColor = grid.verticalColor || unifiedColor;
-  const verticalLineWidth = grid.verticalLineWidth ?? unifiedLineWidth;
-  const verticalLineStyle = grid.verticalLineStyle || unifiedLineStyle;
-  const verticalOpacity = grid.verticalOpacity ?? unifiedOpacity;
-  const verticalDasharray = verticalLineStyle === 'dashed' ? '6 4' : verticalLineStyle === 'dotted' ? '2 3' : undefined;
-  
+
+  // 统一配置：颜色、粗细、样式、透明度
+  const color = grid.color || '#e5e7eb';
+  const lineWidth = grid.lineWidth ?? 1;
+  const lineStyle = grid.lineStyle || 'solid';
+  const opacity = grid.opacity ?? 1;
+  const dasharray = lineStyle === 'dashed' ? '6 4' : lineStyle === 'dotted' ? '2 3' : undefined;
+
   return {
     showHorizontal,
     showVertical,
-    horizontal: {
-      stroke: horizontalColor,
-      strokeWidth: horizontalLineWidth,
-      strokeDasharray: horizontalDasharray,
-      strokeOpacity: horizontalOpacity,
-    },
-    vertical: {
-      stroke: verticalColor,
-      strokeWidth: verticalLineWidth,
-      strokeDasharray: verticalDasharray,
-      strokeOpacity: verticalOpacity,
-    },
+    stroke: color,
+    strokeWidth: lineWidth,
+    strokeDasharray: dasharray,
+    strokeOpacity: opacity,
   };
 }
 
@@ -769,10 +747,10 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
           <CartesianGrid 
             horizontal={gridProps.showHorizontal}
             vertical={gridProps.showVertical}
-            stroke={gridProps.horizontal.stroke}
-            strokeWidth={gridProps.horizontal.strokeWidth}
-            strokeDasharray={gridProps.horizontal.strokeDasharray}
-            strokeOpacity={gridProps.horizontal.strokeOpacity}
+            stroke={gridProps.stroke}
+            strokeWidth={gridProps.strokeWidth}
+            strokeDasharray={gridProps.strokeDasharray}
+            strokeOpacity={gridProps.strokeOpacity}
           />
         )}
         {axisConfig.showXAxis && (
@@ -914,10 +892,10 @@ function LineChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
           <CartesianGrid 
             horizontal={gridProps.showHorizontal}
             vertical={gridProps.showVertical}
-            stroke={gridProps.horizontal.stroke}
-            strokeWidth={gridProps.horizontal.strokeWidth}
-            strokeDasharray={gridProps.horizontal.strokeDasharray}
-            strokeOpacity={gridProps.horizontal.strokeOpacity}
+            stroke={gridProps.stroke}
+            strokeWidth={gridProps.strokeWidth}
+            strokeDasharray={gridProps.strokeDasharray}
+            strokeOpacity={gridProps.strokeOpacity}
           />
         )}
         {axisConfig.showXAxis && (
@@ -1028,10 +1006,10 @@ function AreaChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
           <CartesianGrid 
             horizontal={gridProps.showHorizontal}
             vertical={gridProps.showVertical}
-            stroke={gridProps.horizontal.stroke}
-            strokeWidth={gridProps.horizontal.strokeWidth}
-            strokeDasharray={gridProps.horizontal.strokeDasharray}
-            strokeOpacity={gridProps.horizontal.strokeOpacity}
+            stroke={gridProps.stroke}
+            strokeWidth={gridProps.strokeWidth}
+            strokeDasharray={gridProps.strokeDasharray}
+            strokeOpacity={gridProps.strokeOpacity}
           />
         )}
         {axisConfig.showXAxis && (
@@ -1337,10 +1315,10 @@ function StackedBarChartRenderer({ config, axisConfig, data, overrideXAxisKey, o
           <CartesianGrid 
             horizontal={gridProps.showHorizontal}
             vertical={gridProps.showVertical}
-            stroke={gridProps.horizontal.stroke}
-            strokeWidth={gridProps.horizontal.strokeWidth}
-            strokeDasharray={gridProps.horizontal.strokeDasharray}
-            strokeOpacity={gridProps.horizontal.strokeOpacity}
+            stroke={gridProps.stroke}
+            strokeWidth={gridProps.strokeWidth}
+            strokeDasharray={gridProps.strokeDasharray}
+            strokeOpacity={gridProps.strokeOpacity}
           />
         )}
         {axisConfig.showXAxis && (

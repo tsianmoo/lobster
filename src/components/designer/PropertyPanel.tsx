@@ -1068,30 +1068,38 @@ function StyleTab({ component }: { component: NonNullable<ReturnType<typeof useD
 
 /* ===== Chart Grid Config ===== */
 function ChartGridConfig({ component }: { component: NonNullable<ReturnType<typeof useDesignerStore.getState>['components'][number]> }) {
-  const config = component.config as BarChartConfig | LineChartConfig | AreaChartConfig | RadarChartConfig;
+  // 始终从 store 读取最新状态，避免闭包陈旧值
+  const freshComponent = useDesignerStore((s) =>
+    s.components.find((c) => c.id === component.id)
+  );
+  const config = (freshComponent ?? component).config as BarChartConfig | LineChartConfig | AreaChartConfig | RadarChartConfig;
   const updateConfig = useDesignerStore((s) => s.updateComponentConfig);
-  
-  const grid = config.gridConfig || { 
-    show: true, 
-    color: '#d0d0d0', 
-    lineWidth: 0.5, 
-    lineStyle: 'dashed' as const, 
-    opacity: 0.3,
+
+  const grid = config.gridConfig || {
+    show: true,
+    color: '#d0d0d0',
+    lineWidth: 1,
+    lineStyle: 'dashed' as const,
+    opacity: 0.5,
     showHorizontal: true,
     showVertical: true
   };
 
+  // 从 store 实时读取最新 config，彻底避免闭包陈旧值问题
   const updateGrid = (partial: Partial<GridConfig>) => {
-    const currentGrid = config.gridConfig || { 
-      show: true, 
-      color: '#d0d0d0', 
-      lineWidth: 0.5, 
-      lineStyle: 'dashed' as const, 
-      opacity: 0.3,
+    const latest = useDesignerStore.getState().components.find((c) => c.id === component.id);
+    if (!latest) return;
+    const latestCfg = latest.config as BarChartConfig | LineChartConfig | AreaChartConfig | RadarChartConfig;
+    const currentGrid: GridConfig = latestCfg.gridConfig || {
+      show: true,
+      color: '#d0d0d0',
+      lineWidth: 1,
+      lineStyle: 'dashed' as const,
+      opacity: 0.5,
       showHorizontal: true,
       showVertical: true
     };
-    updateConfig(component.id, { ...config, gridConfig: { ...currentGrid, ...partial } } as typeof config);
+    updateConfig(component.id, { ...latestCfg, gridConfig: { ...currentGrid, ...partial } } as typeof latestCfg);
   };
 
   const lineStyleLabels: Record<GridConfig['lineStyle'], string> = { solid: '实线', dashed: '虚线', dotted: '点线' };

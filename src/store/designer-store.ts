@@ -127,7 +127,7 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         data: DEFAULT_BAR_DATA,
         dataKeys: ['value', 'value2'],
         xAxisKey: 'name',
-        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 0.5, lineStyle: 'dashed' as const, opacity: 0.3 },
+        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 1, lineStyle: 'dashed' as const, opacity: 0.5 },
       };
     case 'line-chart':
       return {
@@ -138,7 +138,7 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         data: DEFAULT_LINE_DATA,
         dataKeys: ['value', 'value2'],
         xAxisKey: 'name',
-        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 0.5, lineStyle: 'dashed' as const, opacity: 0.3 },
+        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 1, lineStyle: 'dashed' as const, opacity: 0.5 },
       };
     case 'radar-chart':
       return {
@@ -147,7 +147,7 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         data: DEFAULT_RADAR_DATA,
         dataKeys: ['A', 'B'],
         subjectKey: 'subject',
-        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 0.5, lineStyle: 'dashed' as const, opacity: 0.3 },
+        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 1, lineStyle: 'dashed' as const, opacity: 0.5 },
       };
     case 'area-chart':
       return {
@@ -157,7 +157,7 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         data: DEFAULT_AREA_DATA,
         dataKeys: ['value', 'value2'],
         xAxisKey: 'name',
-        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 0.5, lineStyle: 'dashed' as const, opacity: 0.3 },
+        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 1, lineStyle: 'dashed' as const, opacity: 0.5 },
       };
     case 'table':
       return {
@@ -248,7 +248,7 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         xAxisKey: 'name',
         colors: ['#3b82f6', '#22c55e'],
         legendPosition: 'bottom',
-        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 0.5, lineStyle: 'dashed' as const, opacity: 0.3 },
+        gridConfig: { show: true, color: '#d0d0d0', lineWidth: 1, lineStyle: 'dashed' as const, opacity: 0.5 },
       };
     case 'rose-chart':
       return {
