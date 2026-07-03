@@ -759,28 +759,14 @@ function BarChartRenderer({ config, axisConfig, data, overrideXAxisKey, override
       <BarChart data={data} margin={margin} barGap={config.barGap} barCategoryGap={config.barGap}>
         {renderPatternDefs()}
         {gridProps && (
-          <>
-            {gridProps.showHorizontal && (
-              <CartesianGrid 
-                horizontal={true}
-                vertical={false}
-                stroke={gridProps.horizontal.stroke}
-                strokeWidth={gridProps.horizontal.strokeWidth}
-                strokeDasharray={gridProps.horizontal.strokeDasharray}
-                strokeOpacity={gridProps.horizontal.strokeOpacity}
-              />
-            )}
-            {gridProps.showVertical && (
-              <CartesianGrid 
-                horizontal={false}
-                vertical={true}
-                stroke={gridProps.vertical.stroke}
-                strokeWidth={gridProps.vertical.strokeWidth}
-                strokeDasharray={gridProps.vertical.strokeDasharray}
-                strokeOpacity={gridProps.vertical.strokeOpacity}
-              />
-            )}
-          </>
+          <CartesianGrid 
+            horizontal={gridProps.showHorizontal}
+            vertical={gridProps.showVertical}
+            stroke={gridProps.horizontal.stroke}
+            strokeWidth={gridProps.horizontal.strokeWidth}
+            strokeDasharray={gridProps.horizontal.strokeDasharray}
+            strokeOpacity={gridProps.horizontal.strokeOpacity}
+          />
         )}
         {axisConfig.showXAxis && (
           <XAxis
@@ -918,28 +904,14 @@ function LineChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data} margin={margin}>
         {gridProps && (
-          <>
-            {gridProps.showHorizontal && (
-              <CartesianGrid 
-                horizontal={true}
-                vertical={false}
-                stroke={gridProps.horizontal.stroke}
-                strokeWidth={gridProps.horizontal.strokeWidth}
-                strokeDasharray={gridProps.horizontal.strokeDasharray}
-                strokeOpacity={gridProps.horizontal.strokeOpacity}
-              />
-            )}
-            {gridProps.showVertical && (
-              <CartesianGrid 
-                horizontal={false}
-                vertical={true}
-                stroke={gridProps.vertical.stroke}
-                strokeWidth={gridProps.vertical.strokeWidth}
-                strokeDasharray={gridProps.vertical.strokeDasharray}
-                strokeOpacity={gridProps.vertical.strokeOpacity}
-              />
-            )}
-          </>
+          <CartesianGrid 
+            horizontal={gridProps.showHorizontal}
+            vertical={gridProps.showVertical}
+            stroke={gridProps.horizontal.stroke}
+            strokeWidth={gridProps.horizontal.strokeWidth}
+            strokeDasharray={gridProps.horizontal.strokeDasharray}
+            strokeOpacity={gridProps.horizontal.strokeOpacity}
+          />
         )}
         {axisConfig.showXAxis && (
           <XAxis
@@ -1046,28 +1018,14 @@ function AreaChartRenderer({ config, axisConfig, data, overrideXAxisKey, overrid
     <ResponsiveContainer width="100%" height="100%">
       <AreaChart data={data} margin={margin}>
         {gridProps && (
-          <>
-            {gridProps.showHorizontal && (
-              <CartesianGrid 
-                horizontal={true}
-                vertical={false}
-                stroke={gridProps.horizontal.stroke}
-                strokeWidth={gridProps.horizontal.strokeWidth}
-                strokeDasharray={gridProps.horizontal.strokeDasharray}
-                strokeOpacity={gridProps.horizontal.strokeOpacity}
-              />
-            )}
-            {gridProps.showVertical && (
-              <CartesianGrid 
-                horizontal={false}
-                vertical={true}
-                stroke={gridProps.vertical.stroke}
-                strokeWidth={gridProps.vertical.strokeWidth}
-                strokeDasharray={gridProps.vertical.strokeDasharray}
-                strokeOpacity={gridProps.vertical.strokeOpacity}
-              />
-            )}
-          </>
+          <CartesianGrid 
+            horizontal={gridProps.showHorizontal}
+            vertical={gridProps.showVertical}
+            stroke={gridProps.horizontal.stroke}
+            strokeWidth={gridProps.horizontal.strokeWidth}
+            strokeDasharray={gridProps.horizontal.strokeDasharray}
+            strokeOpacity={gridProps.horizontal.strokeOpacity}
+          />
         )}
         {axisConfig.showXAxis && (
           <XAxis
@@ -1369,28 +1327,14 @@ function StackedBarChartRenderer({ config, axisConfig, data, overrideXAxisKey, o
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={margin}>
         {gridProps && (
-          <>
-            {gridProps.showHorizontal && (
-              <CartesianGrid 
-                horizontal={true}
-                vertical={false}
-                stroke={gridProps.horizontal.stroke}
-                strokeWidth={gridProps.horizontal.strokeWidth}
-                strokeDasharray={gridProps.horizontal.strokeDasharray}
-                strokeOpacity={gridProps.horizontal.strokeOpacity}
-              />
-            )}
-            {gridProps.showVertical && (
-              <CartesianGrid 
-                horizontal={false}
-                vertical={true}
-                stroke={gridProps.vertical.stroke}
-                strokeWidth={gridProps.vertical.strokeWidth}
-                strokeDasharray={gridProps.vertical.strokeDasharray}
-                strokeOpacity={gridProps.vertical.strokeOpacity}
-              />
-            )}
-          </>
+          <CartesianGrid 
+            horizontal={gridProps.showHorizontal}
+            vertical={gridProps.showVertical}
+            stroke={gridProps.horizontal.stroke}
+            strokeWidth={gridProps.horizontal.strokeWidth}
+            strokeDasharray={gridProps.horizontal.strokeDasharray}
+            strokeOpacity={gridProps.horizontal.strokeOpacity}
+          />
         )}
         {axisConfig.showXAxis && (
           <XAxis
