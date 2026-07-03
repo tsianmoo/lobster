@@ -60,18 +60,25 @@ function getGridProps(grid: GridConfig) {
   // 如果都不显示，返回 null
   if (!showHorizontal && !showVertical) return null;
   
-  // 横向网格线配置
-  const horizontalColor = grid.horizontalColor || '#e5e7eb';
-  const horizontalLineWidth = grid.horizontalLineWidth ?? 1;
-  const horizontalLineStyle = grid.horizontalLineStyle || 'solid';
-  const horizontalOpacity = grid.horizontalOpacity ?? 1;
+  // 统一配置（优先使用）
+  const unifiedColor = grid.color || '#e5e7eb';
+  const unifiedLineWidth = grid.lineWidth ?? 1;
+  const unifiedLineStyle = grid.lineStyle || 'solid';
+  const unifiedOpacity = grid.opacity ?? 1;
+  const unifiedDasharray = unifiedLineStyle === 'dashed' ? '6 4' : unifiedLineStyle === 'dotted' ? '2 3' : undefined;
+  
+  // 横向网格线配置（优先使用统一配置，回退到独立配置）
+  const horizontalColor = grid.horizontalColor || unifiedColor;
+  const horizontalLineWidth = grid.horizontalLineWidth ?? unifiedLineWidth;
+  const horizontalLineStyle = grid.horizontalLineStyle || unifiedLineStyle;
+  const horizontalOpacity = grid.horizontalOpacity ?? unifiedOpacity;
   const horizontalDasharray = horizontalLineStyle === 'dashed' ? '6 4' : horizontalLineStyle === 'dotted' ? '2 3' : undefined;
   
-  // 纵向网格线配置
-  const verticalColor = grid.verticalColor || '#e5e7eb';
-  const verticalLineWidth = grid.verticalLineWidth ?? 1;
-  const verticalLineStyle = grid.verticalLineStyle || 'solid';
-  const verticalOpacity = grid.verticalOpacity ?? 1;
+  // 纵向网格线配置（优先使用统一配置，回退到独立配置）
+  const verticalColor = grid.verticalColor || unifiedColor;
+  const verticalLineWidth = grid.verticalLineWidth ?? unifiedLineWidth;
+  const verticalLineStyle = grid.verticalLineStyle || unifiedLineStyle;
+  const verticalOpacity = grid.verticalOpacity ?? unifiedOpacity;
   const verticalDasharray = verticalLineStyle === 'dashed' ? '6 4' : verticalLineStyle === 'dotted' ? '2 3' : undefined;
   
   return {
