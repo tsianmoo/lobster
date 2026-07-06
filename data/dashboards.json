@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:24:55.955Z",
+    "updatedAt": "2026-07-06T09:34:24.746Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -903,8 +903,8 @@
         "id": "comp_1783251004468_1",
         "type": "image",
         "position": {
-          "x": 1664,
-          "y": 496
+          "x": 1576,
+          "y": 720
         },
         "size": {
           "width": 136,
@@ -1108,7 +1108,8 @@
             "comp_1783309503929_1",
             "comp_1783311731789_1",
             "comp_1783326809980_1",
-            "comp_1783326814145_2"
+            "comp_1783326814145_2",
+            "comp_1783329994700_1"
           ],
           "dataSource": {
             "type": "table",
@@ -1530,7 +1531,8 @@
             "comp_1783308421998_4",
             "comp_1783311731789_1",
             "comp_1783326809980_1",
-            "comp_1783326814145_2"
+            "comp_1783326814145_2",
+            "comp_1783329994700_1"
           ]
         },
         "chartStyle": {
@@ -1736,6 +1738,290 @@
         "visible": true,
         "locked": false,
         "name": "环形图"
+      },
+      {
+        "id": "comp_1783329994700_1",
+        "type": "area-chart",
+        "position": {
+          "x": 1384,
+          "y": 256
+        },
+        "size": {
+          "width": 472,
+          "height": 312
+        },
+        "config": {
+          "smooth": true,
+          "legendPosition": "bottom",
+          "colors": [
+            "#3B82F6",
+            "#F97316"
+          ],
+          "data": [
+            {
+              "name": "Q1",
+              "value": 4000,
+              "value2": 2400
+            },
+            {
+              "name": "Q2",
+              "value": 3000,
+              "value2": 1398
+            },
+            {
+              "name": "Q3",
+              "value": 2000,
+              "value2": 5800
+            },
+            {
+              "name": "Q4",
+              "value": 2780,
+              "value2": 3908
+            },
+            {
+              "name": "Q5",
+              "value": 1890,
+              "value2": 4800
+            },
+            {
+              "name": "Q6",
+              "value": 2390,
+              "value2": 3800
+            }
+          ],
+          "dataKeys": [
+            "value",
+            "value2"
+          ],
+          "xAxisKey": "name",
+          "gridConfig": {
+            "show": true,
+            "color": "#d0d0d0",
+            "lineWidth": 1,
+            "lineStyle": "dashed",
+            "opacity": 0.5,
+            "showHorizontal": false,
+            "showVertical": false
+          },
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "name": "Q1",
+                "value": 4000,
+                "value2": 2400
+              },
+              {
+                "name": "Q2",
+                "value": 3000,
+                "value2": 1398
+              },
+              {
+                "name": "Q3",
+                "value": 2000,
+                "value2": 5800
+              },
+              {
+                "name": "Q4",
+                "value": 2780,
+                "value2": 3908
+              },
+              {
+                "name": "Q5",
+                "value": 1890,
+                "value2": 4800
+              },
+              {
+                "name": "Q6",
+                "value": 2390,
+                "value2": 3800
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [
+                {
+                  "id": "field_1783330012183_jq5exsvak",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783330014149_pdjpadcbd",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                },
+                {
+                  "id": "field_1783330015165_gjiczrzyr",
+                  "field": "求和项:零售金额",
+                  "aggregation": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#F59E0B",
+          "borderRadius": 8,
+          "padding": 16,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0.43,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "topRight",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": false,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "面积图"
+      },
+      {
+        "id": "comp_1783330152362_2",
+        "type": "number-card",
+        "position": {
+          "x": 1384,
+          "y": 112
+        },
+        "size": {
+          "width": 472,
+          "height": 136
+        },
+        "config": {
+          "title": "总销售额",
+          "value": 1234567,
+          "prefix": "",
+          "suffix": "",
+          "decimals": 2,
+          "fontSize": 48,
+          "color": "#3b82f6",
+          "animation": true,
+          "animationDuration": 2000,
+          "dataSource": {
+            "type": "table",
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": []
+            }
+          },
+          "aggregateConfig": {
+            "field": "求和项:成交金额",
+            "method": "sum"
+          },
+          "titleStyle": {
+            "padding": 0,
+            "fontSize": 14,
+            "color": "#FFFFFF",
+            "fontFamily": "inherit",
+            "opacity": 1,
+            "fontWeight": 400,
+            "align": "center"
+          },
+          "layout": {
+            "swapPosition": false,
+            "verticalAlign": "center"
+          },
+          "showTitle": true,
+          "backgroundOpacity": 0.42,
+          "backgroundColor": "#84CC16",
+          "backgroundType": "color",
+          "valueStyle": {
+            "padding": 0,
+            "fontSize": 42,
+            "color": "#FFFFFF",
+            "fontFamily": "inherit",
+            "opacity": 100,
+            "fontWeight": 300,
+            "align": "center",
+            "colorOpacity": 1
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#3B82F6",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "数字翻牌器 副本 副本"
       }
     ]
   }

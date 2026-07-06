@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -1200,6 +1200,10 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
 
   const total = chartData.reduce((sum, item) => sum + Number(item.value), 0);
 
+  // 悬停交互状态
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+
   // 使用新的图例配置
   const legendProps = chartStyle?.legendConfig ? getLegendProps(chartStyle.legendConfig, chartData.map(d => d.name)) : null;
   const showLegend = legendProps !== null;
@@ -1575,87 +1579,102 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     );
   };
 
-  // 悬停时扇形移出效果（仅在显示标签模式下生效）
-  const renderActiveShape = (props: any) => {
-    const {
-      cx, cy, innerRadius, outerRadius: r, startAngle, endAngle, fill,
-      payload, percent,
-    } = props;
-    const sin = Math.sin(-((startAngle + endAngle) / 2) * Math.PI / 180);
-    const cos = Math.cos(-((startAngle + endAngle) / 2) * Math.PI / 180);
-    const mx = cx + (r + 6) * cos;
-    const my = cy + (r + 6) * sin;
-    return (
-      <g>
-        <Sector
-          cx={mx}
-          cy={my}
-          innerRadius={innerRadius}
-          outerRadius={r + 6}
-          startAngle={startAngle}
-          endAngle={endAngle}
-          fill={fill}
-          style={{ filter: 'brightness(1.1)', transition: 'all 0.2s ease' }}
-        />
-      </g>
-    );
+  // 计算悬停扇区的几何信息（用于移出效果）
+  const getHoveredSectorPath = (viewBox: { cx: number; cy: number; width: number; height: number }) => {
+    if (hoveredIndex === null || hoveredIndex >= chartData.length) return null;
+    const { cx, cy } = viewBox;
+    const r = outerRadius;
+    const ir = innerRadius;
+    // 计算悬停扇区的角度
+    let startAngle = 0;
+    for (let i = 0; i < hoveredIndex; i++) {
+      startAngle += (chartData[i].value / total) * 360;
+    }
+    const endAngle = startAngle + (chartData[hoveredIndex].value / total) * 360;
+    const midAngle = (startAngle + endAngle) / 2;
+    const RADIAN = Math.PI / 180;
+    // 沿中间角度方向外移 6px
+    const sin = Math.sin(-midAngle * RADIAN);
+    const cos = Math.cos(-midAngle * RADIAN);
+    const offset = 6;
+    const mx = cx + offset * cos;
+    const my = cy + offset * sin;
+    // 计算扇形路径
+    const x1 = mx + r * cos;
+    const y1 = my + r * sin;
+    const x2 = mx + r * Math.cos(-endAngle * RADIAN);
+    const y2 = my + r * Math.sin(-endAngle * RADIAN);
+    const x3 = mx + ir * Math.cos(-endAngle * RADIAN);
+    const y3 = my + ir * Math.sin(-endAngle * RADIAN);
+    const x4 = mx + ir * cos;
+    const y4 = my + ir * sin;
+    const largeArc = (endAngle - startAngle) > 180 ? 1 : 0;
+    const d = `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 0 ${x2} ${y2} L ${x3} ${y3} A ${ir} ${ir} 0 ${largeArc} 1 ${x4} ${y4} Z`;
+    return { d, color: chartData[hoveredIndex].color, mx, my };
   };
 
   return (
-    <ResponsiveContainer width="100%" height="100%">
-      <PieChart margin={margin}>
-        {fillPattern !== 'none' && renderPatternDefs()}
-        <Pie
-          data={chartData}
-          cx="50%"
-          cy="50%"
-          innerRadius={innerRadius}
-          outerRadius={outerRadius}
-          dataKey="value"
-          nameKey="name"
-          paddingAngle={2}
-          strokeWidth={0}
-          label={false}
-          labelLine={false}
-          isAnimationActive={false}
-          {...(showDataLabel ? { activeShape: renderActiveShape } : {})}
-        >
-          {chartData.map((entry, index) => {
-            const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
-            const fillOpacity = config.fillOpacity ?? 1;
-            return <Cell key={`cell-${index}`} fill={fillValue} fillOpacity={fillOpacity} />;
-          })}
-        </Pie>
-        {/* 自定义标签层 - 通过 Customized 获取 viewBox 参数 */}
-        <Customized component={(props: any) => {
-          const offset = props?.offset;
-          if (!offset) return null;
-          const cx = offset.left + offset.width / 2;
-          const cy = offset.top + offset.height / 2;
-          return renderDonutLabels({ cx, cy, width: offset.width, height: offset.height });
-        }} />
-        {/* 不显示标签时才显示 Tooltip（白底黑字） */}
-        {!showDataLabel && (
-          <Tooltip
-            contentStyle={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '6px',
-              color: '#1a202c',
-              fontSize: '12px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-              padding: '8px 12px',
-            }}
-            itemStyle={{ color: '#1a202c' }}
-            labelStyle={{ color: '#1a202c', fontWeight: 600, marginBottom: 4 }}
-            formatter={(value: number, name: string) => {
-              const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0';
-              return [`${formatValue(value)} (${pct}%)`, name];
-            }}
-          />
-        )}
-        {showLegend && <Legend {...legendProps} />}
-        {/* 中心数值 - 水平垂直居中 */}
+    <div
+      style={{ position: 'relative', width: '100%', height: '100%' }}
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setTooltipPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      }}
+    >
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart margin={margin}>
+          {fillPattern !== 'none' && renderPatternDefs()}
+          <Pie
+            data={chartData}
+            cx="50%"
+            cy="50%"
+            innerRadius={innerRadius}
+            outerRadius={outerRadius}
+            dataKey="value"
+            nameKey="name"
+            paddingAngle={2}
+            strokeWidth={0}
+            label={false}
+            labelLine={false}
+            isAnimationActive={false}
+          >
+            {chartData.map((entry, index) => {
+              const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
+              const fillOpacity = config.fillOpacity ?? 1;
+              return (
+                <Cell
+                  key={`cell-${index}`}
+                  fill={fillValue}
+                  fillOpacity={fillOpacity}
+                  style={{ cursor: 'pointer', transition: 'opacity 0.15s ease' }}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                />
+              );
+            })}
+          </Pie>
+          {/* 悬停扇形移出效果 - 始终生效 */}
+          <Customized component={(props: any) => {
+            const offset = props?.offset;
+            if (!offset) return null;
+            const sector = getHoveredSectorPath({ cx: offset.left + offset.width / 2, cy: offset.top + offset.height / 2, width: offset.width, height: offset.height });
+            if (!sector) return null;
+            return (
+              <g>
+                <path d={sector.d} fill={sector.color} style={{ filter: 'brightness(1.1)', pointerEvents: 'none' }} />
+              </g>
+            );
+          }} />
+          {/* 自定义标签层 */}
+          <Customized component={(props: any) => {
+            const offset = props?.offset;
+            if (!offset) return null;
+            const cx = offset.left + offset.width / 2;
+            const cy = offset.top + offset.height / 2;
+            return <g style={{ pointerEvents: 'none' }}>{renderDonutLabels({ cx, cy, width: offset.width, height: offset.height })}</g>;
+          }} />
+          {showLegend && <Legend {...legendProps} />}
+          {/* 中心数值 - 水平垂直居中 */}
         {(config.showCenterValue !== false) && (
           <text
             x="50%"
@@ -1693,10 +1712,35 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
         )}
       </PieChart>
     </ResponsiveContainer>
+    {/* 自定义 Tooltip - 不显示标签时悬停显示（白底黑字） */}
+    {!showDataLabel && hoveredIndex !== null && (
+      <div
+        style={{
+          position: 'absolute',
+          left: tooltipPos.x,
+          top: tooltipPos.y,
+          transform: 'translate(12px, -50%)',
+          backgroundColor: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '6px',
+          color: '#1a202c',
+          fontSize: '12px',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          padding: '8px 12px',
+          pointerEvents: 'none',
+          zIndex: 10,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        <div style={{ fontWeight: 600, marginBottom: 4, color: '#1a202c' }}>{chartData[hoveredIndex]?.name}</div>
+        <div style={{ color: '#1a202c' }}>
+          {formatValue(chartData[hoveredIndex]?.value || 0)} ({total > 0 ? ((chartData[hoveredIndex]?.value / total) * 100).toFixed(1) : '0'}%)
+        </div>
+      </div>
+    )}
+    </div>
   );
 }
-
-// Pie Chart Renderer (饼图)
 function PieChartRenderer({ config, data, overrideNameKey, overrideValueKey, chartStyle }: { config: PieChartConfig; data: any[]; overrideNameKey?: string; overrideValueKey?: string; chartStyle?: any }) {
   const nameKey = overrideNameKey || 'name';
   const valueKey = overrideValueKey || 'value';
