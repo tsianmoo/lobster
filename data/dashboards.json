@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T08:58:47.541Z",
+    "updatedAt": "2026-07-06T09:04:14.733Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -901,8 +901,8 @@
         "id": "comp_1783251004468_1",
         "type": "image",
         "position": {
-          "x": 1784,
-          "y": 520
+          "x": 1664,
+          "y": 496
         },
         "size": {
           "width": 136,
@@ -1584,41 +1584,41 @@
         "id": "comp_1783326814145_2",
         "type": "donut-chart",
         "position": {
-          "x": 896,
+          "x": 912,
           "y": 256
         },
         "size": {
-          "width": 480,
-          "height": 352
+          "width": 656,
+          "height": 464
         },
         "config": {
           "data": [
             {
               "name": "分类A",
               "value": 400,
-              "color": "#ef4444"
+              "color": "#16a34a"
             },
             {
               "name": "分类B",
               "value": 300,
-              "color": "#f97316"
+              "color": "#22c55e"
             },
             {
               "name": "分类C",
               "value": 200,
-              "color": "#f59e0b"
+              "color": "#4ade80"
             },
             {
               "name": "分类D",
               "value": 100,
-              "color": "#eab308"
+              "color": "#86efac"
             }
           ],
-          "innerRadius": 94,
-          "outerRadius": 108,
+          "innerRadius": 91,
+          "outerRadius": 123,
           "showLabel": true,
           "showLegend": true,
-          "legendPosition": "bottom",
+          "legendPosition": "top",
           "centerText": "总计",
           "centerValue": "",
           "dataSource": {
@@ -1670,21 +1670,19 @@
           "allowOverlap": false,
           "labelPosition": "outside",
           "overlapMode": "adjust",
-          "colorScheme": "暖色",
+          "colorScheme": "自然",
           "fillOpacity": 0.75,
           "fillPattern": "diagonal-stripes",
           "labelColor": "#504F4F",
           "labelFontSize": 10,
           "valueFontSize": 11,
           "valueColor": "#467D8C",
-          "valueFontWeight": 400,
-          "patternSize": 7,
-          "patternStrokeWidth": 1.5
+          "valueFontWeight": 400
         },
         "chartStyle": {
           "backgroundColor": "#BDBDBD",
           "borderRadius": 8,
-          "padding": 0,
+          "padding": 16,
           "borderColor": "#d1d5db",
           "borderWidth": 0,
           "borderStyle": "solid",
@@ -1708,8 +1706,8 @@
           "hoverLift": 4,
           "transitionDuration": 300,
           "legendConfig": {
-            "show": false,
-            "position": "bottom",
+            "show": true,
+            "position": "left",
             "align": "center",
             "fontSize": 12,
             "color": "#6b7280",

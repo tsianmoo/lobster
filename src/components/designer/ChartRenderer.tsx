@@ -23,6 +23,7 @@ import {
   Legend,
   ResponsiveContainer,
   Customized,
+  Sector,
 } from 'recharts';
 import type { DesignerComponent, BarChartConfig, LineChartConfig, RadarChartConfig, AreaChartConfig, GaugeChartConfig, DonutChartConfig, PieChartConfig, StackedBarChartConfig, RoseChartConfig, GridConfig, DimensionItem, MeasureItem, FieldFilter, MeasureAggregation, DataSourceConfig } from '@/types/designer';
 import { useDataSource } from '@/hooks/useDataSource';
@@ -1574,6 +1575,32 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     );
   };
 
+  // 悬停时扇形移出效果（仅在显示标签模式下生效）
+  const renderActiveShape = (props: any) => {
+    const {
+      cx, cy, innerRadius, outerRadius: r, startAngle, endAngle, fill,
+      payload, percent,
+    } = props;
+    const sin = Math.sin(-((startAngle + endAngle) / 2) * Math.PI / 180);
+    const cos = Math.cos(-((startAngle + endAngle) / 2) * Math.PI / 180);
+    const mx = cx + (r + 6) * cos;
+    const my = cy + (r + 6) * sin;
+    return (
+      <g>
+        <Sector
+          cx={mx}
+          cy={my}
+          innerRadius={innerRadius}
+          outerRadius={r + 6}
+          startAngle={startAngle}
+          endAngle={endAngle}
+          fill={fill}
+          style={{ filter: 'brightness(1.1)', transition: 'all 0.2s ease' }}
+        />
+      </g>
+    );
+  };
+
   return (
     <ResponsiveContainer width="100%" height="100%">
       <PieChart margin={margin}>
@@ -1591,6 +1618,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           label={false}
           labelLine={false}
           isAnimationActive={false}
+          {...(showLabel ? { activeShape: renderActiveShape } : {})}
         >
           {chartData.map((entry, index) => {
             const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
@@ -1606,15 +1634,20 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           const cy = offset.top + offset.height / 2;
           return renderDonutLabels({ cx, cy, width: offset.width, height: offset.height });
         }} />
-        {showLabel && (
+        {/* 不显示标签时才显示 Tooltip（白底黑字） */}
+        {!showLabel && (
           <Tooltip
             contentStyle={{
-              backgroundColor: 'rgba(0,0,0,0.8)',
-              border: 'none',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '6px',
-              color: '#fff',
+              color: '#1a202c',
               fontSize: '12px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+              padding: '8px 12px',
             }}
+            itemStyle={{ color: '#1a202c' }}
+            labelStyle={{ color: '#1a202c', fontWeight: 600, marginBottom: 4 }}
             formatter={(value: number, name: string) => {
               const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0';
               return [`${formatValue(value)} (${pct}%)`, name];
