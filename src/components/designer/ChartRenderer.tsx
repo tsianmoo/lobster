@@ -1175,7 +1175,6 @@ function GaugeChartRenderer({ config, data }: { config: GaugeChartConfig; data: 
 
 // Donut Chart Renderer (环形图)
 function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, chartStyle }: { config: DonutChartConfig; data: any[]; overrideNameKey?: string; overrideValueKey?: string; chartStyle?: any }) {
-  // Use external data if available, otherwise use config.data
   const nameKey = overrideNameKey || 'name';
   const valueKey = overrideValueKey || 'value';
 
@@ -1327,213 +1326,230 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     return formatted.toFixed(decimal) + suffix;
   };
 
-  // 使用 ref 缓存预计算的标签位置
-  const labelPositionsRef = React.useRef<any[] | null>(null);
-  const lastRenderKeyRef = React.useRef<string>('');
+  // ============================================================
+  // 自定义标签层 - 手动计算扇区角度，确保数据和位置精确对应
+  // 参考 AntV G2 环形图标签方案，放弃 Recharts label 回调
+  // ============================================================
+  const renderDonutLabels = (viewBox: { cx: number; cy: number; width: number; height: number }) => {
+    if (!config.showDataLabel || chartData.length === 0 || total === 0) return null;
 
-  // 计算标签位置和重叠检测
-  const computeLabelPositions = (cx: number, cy: number, oRadius: number) => {
-    if (!config.showDataLabel) return [];
-    
+    const { cx, cy } = viewBox;
     const RADIAN = Math.PI / 180;
     const position = config.labelPosition || 'outside';
-    const labelFontSize = config.labelFontSize || 11;
-    const valueFontSize = config.valueFontSize || 12;
-    const lineHeight = Math.max(labelFontSize, valueFontSize) * 2 + 4;
-    
-    const total = chartData.reduce((sum, item) => sum + Number(item.value), 0);
-    let currentAngle = -90;
-    
-    const positions = chartData.map((item, index) => {
-      const angle = (item.value / total) * 360;
-      const midAngle = currentAngle + angle / 2;
-      
-      const edgeX = cx + oRadius * Math.cos(midAngle * RADIAN);
-      const edgeY = cy + oRadius * Math.sin(midAngle * RADIAN);
-      
-      const labelRadius = position === 'inside' 
-        ? oRadius * 0.7
-        : oRadius + 50;
-      
-      const x = cx + labelRadius * Math.cos(midAngle * RADIAN);
-      const y = cy + labelRadius * Math.sin(midAngle * RADIAN);
-      
-      const labelWidth = Math.max(item.name.length * 7, formatValue(item.value).length * 8) + 10;
-      const labelHeight = lineHeight;
-      
-      currentAngle += angle;
-      
-      return {
-        index,
-        name: item.name,
-        value: item.value,
-        midAngle,
-        edgeX,
-        edgeY,
-        x,
-        y,
-        originalX: x,
-        originalY: y,
-        width: labelWidth,
-        height: labelHeight,
-        visible: true,
-        side: x > cx ? 'right' : 'left'
-      };
-    });
-    
-    if (config.allowOverlap === false && position === 'outside') {
-      const leftLabels = positions.filter(p => p.side === 'left');
-      const rightLabels = positions.filter(p => p.side === 'right');
-      
-      const arrangeLabels = (labels: typeof positions) => {
-        if (labels.length === 0) return;
-        labels.sort((a, b) => a.y - b.y);
-        const minGap = lineHeight + 2;
-        
-        for (let i = 1; i < labels.length; i++) {
-          const prev = labels[i - 1];
-          const curr = labels[i];
-          const overlap = (prev.y + prev.height / 2 + minGap) - (curr.y - curr.height / 2);
-          if (overlap > 0) {
-            curr.y = prev.y + prev.height / 2 + minGap + curr.height / 2;
-          }
-        }
-        
-        const maxY = cy + oRadius + 80;
-        const lastLabel = labels[labels.length - 1];
-        if (lastLabel.y + lastLabel.height / 2 > maxY) {
-          const offset = (lastLabel.y + lastLabel.height / 2) - maxY;
-          labels.forEach(l => l.y -= offset);
-        }
-        
-        const minY = cy - oRadius - 80;
-        const firstLabel = labels[0];
-        if (firstLabel.y - firstLabel.height / 2 < minY) {
-          const offset = minY - (firstLabel.y - firstLabel.height / 2);
-          labels.forEach(l => l.y += offset);
-        }
-        
-        for (let i = 1; i < labels.length; i++) {
-          const prev = labels[i - 1];
-          const curr = labels[i];
-          const overlap = (prev.y + prev.height / 2 + minGap) - (curr.y - curr.height / 2);
-          if (overlap > 0) {
-            curr.y = prev.y + prev.height / 2 + minGap + curr.height / 2;
-          }
-        }
-      };
-      
-      arrangeLabels(leftLabels);
-      arrangeLabels(rightLabels);
-    }
-    
-    return positions;
-  };
-
-  // 自定义标签渲染 - 确保每个扇区都有标签
-  const renderCustomLabel = (props: any) => {
-    if (!config.showDataLabel) return null;
-    
-    const { cx, cy, midAngle, outerRadius: actualOuterRadius, index, name, value, payload } = props;
-    const RADIAN = Math.PI / 180;
     const labelFontSize = config.labelFontSize || 11;
     const valueFontSize = config.valueFontSize || 12;
     const labelColor = config.labelColor || '#666666';
     const valueColor = config.valueColor || '#333333';
-    const position = config.labelPosition || 'outside';
-    
-    // 使用 payload 中的数据（和鼠标悬停显示的一致）
-    const itemData = payload || chartData[index];
-    const itemName = itemData?.name || name;
-    const itemValue = itemData?.value || value;
-    const itemColor = itemData?.color || '#999';
-    
-    const formattedValue = formatValue(itemValue);
-    
-    if (position === 'inside') {
-      // 内部标签
-      const radius = innerRadius + (actualOuterRadius - innerRadius) / 2;
-      const x = cx + radius * Math.cos(midAngle * RADIAN);
-      const y = cy + radius * Math.sin(midAngle * RADIAN);
-      
-      return (
-        <g key={`label-${index}`}>
-          <text
-            x={x}
-            y={y - labelFontSize / 2}
-            fill={labelColor}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            style={{ fontSize: `${labelFontSize}px` }}
-          >
-            {itemName}
-          </text>
-          <text
-            x={x}
-            y={y + labelFontSize / 2 + 2}
-            fill={valueColor}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            style={{ fontSize: `${valueFontSize}px`, fontWeight: 600 }}
-          >
-            {formattedValue}
-          </text>
-        </g>
-      );
+    const oRadius = outerRadius;
+
+    // 手动计算每个扇区的角度（和 Recharts Pie 一致的角度系统）
+    // Recharts Pie: startAngle 默认 0（对应12点方向），顺时针增加
+    // 转换到 SVG 坐标: x = cx + r*cos(-angle*rad), y = cy + r*sin(-angle*rad)
+    interface LabelInfo {
+      index: number;
+      name: string;
+      value: number;
+      color: string;
+      percent: number;
+      midAngle: number; // Recharts 时钟角度（0=12点，顺时针）
+      edgeX: number;
+      edgeY: number;
+      labelX: number;
+      labelY: number;
+      bendX: number;
+      bendY: number;
+      side: 'left' | 'right';
+      textAnchor: 'start' | 'end';
+      originalY: number;
     }
-    
-    // 外部标签 - 每个扇区一条连接线
-    const total = chartData.reduce((sum: number, item: any) => sum + Number(item.value), 0);
-    const sectorRatio = total > 0 ? itemValue / total : 0;
-    
-    // 扇区边缘点（连接线的根）
-    const edgeX = cx + actualOuterRadius * Math.cos(midAngle * RADIAN);
-    const edgeY = cy + actualOuterRadius * Math.sin(midAngle * RADIAN);
-    
-    // 拐点距离（小扇区延伸更远）
-    const bendDistance = 20 + (1 - Math.min(sectorRatio * 4, 1)) * 20;
-    const bendRadius = actualOuterRadius + bendDistance;
-    const bendX = cx + bendRadius * Math.cos(midAngle * RADIAN);
-    const bendY = cy + bendRadius * Math.sin(midAngle * RADIAN);
-    
-    // 标签位置
-    const horizontalExtend = 15;
-    const labelX = bendX > cx ? bendX + horizontalExtend : bendX - horizontalExtend;
-    const labelY = bendY;
-    const textAnchor = labelX > cx ? 'start' : 'end';
-    
+
+    const labels: LabelInfo[] = [];
+    let currentAngle = 0; // 从12点方向开始（Recharts 默认 startAngle=0）
+
+    chartData.forEach((item, index) => {
+      const sectorAngle = (item.value / total) * 360;
+      // midAngle 是扇区中间角度（时钟角度系统）
+      const midAngle = currentAngle + sectorAngle / 2;
+
+      // 转换到 SVG 坐标（关键：取负值）
+      const svgAngleRad = -midAngle * RADIAN;
+      const edgeX = cx + oRadius * Math.cos(svgAngleRad);
+      const edgeY = cy + oRadius * Math.sin(svgAngleRad);
+
+      let labelX: number;
+      let labelY: number;
+      let bendX: number;
+      let bendY: number;
+
+      if (position === 'inside') {
+        // 内部标签：放在环形中间
+        const r = innerRadius + (oRadius - innerRadius) / 2;
+        labelX = cx + r * Math.cos(svgAngleRad);
+        labelY = cy + r * Math.sin(svgAngleRad);
+        bendX = labelX;
+        bendY = labelY;
+      } else {
+        // 外部标签：引导线从扇区边缘 → 拐点 → 水平延伸 → 文字
+        const bendDistance = 16;
+        const bendR = oRadius + bendDistance;
+        bendX = cx + bendR * Math.cos(svgAngleRad);
+        bendY = cy + bendR * Math.sin(svgAngleRad);
+
+        const horizontalLen = 12;
+        const isRight = bendX >= cx;
+        labelX = isRight ? bendX + horizontalLen : bendX - horizontalLen;
+        labelY = bendY;
+      }
+
+      labels.push({
+        index,
+        name: item.name,
+        value: item.value,
+        color: item.color,
+        percent: item.value / total,
+        midAngle,
+        edgeX,
+        edgeY,
+        labelX,
+        labelY,
+        bendX,
+        bendY,
+        side: (labelX >= cx) ? 'right' : 'left',
+        textAnchor: (labelX >= cx) ? 'start' : 'end',
+        originalY: labelY,
+      });
+
+      currentAngle += sectorAngle;
+    });
+
+    // 外部标签防重叠：按左右分组，纵向排列
+    if (position === 'outside' && config.allowOverlap === false) {
+      const lineHeight = Math.max(labelFontSize, valueFontSize) + 6;
+      const minGap = lineHeight + 2;
+
+      const arrangeGroup = (group: LabelInfo[]) => {
+        if (group.length <= 1) return;
+        group.sort((a, b) => a.labelY - b.labelY);
+
+        // 向下推：确保相邻标签不重叠
+        for (let i = 1; i < group.length; i++) {
+          const prev = group[i - 1];
+          const curr = group[i];
+          const overlap = (prev.labelY + minGap / 2) - (curr.labelY - minGap / 2);
+          if (overlap > 0) {
+            curr.labelY = prev.labelY + minGap;
+            curr.bendY = curr.labelY;
+          }
+        }
+
+        // 边界约束：不超出画布
+        const maxY = cy + oRadius + 60;
+        const minY = cy - oRadius - 60;
+        const last = group[group.length - 1];
+        if (last.labelY > maxY) {
+          const shift = last.labelY - maxY;
+          group.forEach(l => { l.labelY -= shift; l.bendY = l.labelY; });
+        }
+        const first = group[0];
+        if (first.labelY < minY) {
+          const shift = minY - first.labelY;
+          group.forEach(l => { l.labelY += shift; l.bendY = l.labelY; });
+        }
+
+        // 再次检查重叠
+        for (let i = 1; i < group.length; i++) {
+          const prev = group[i - 1];
+          const curr = group[i];
+          const overlap = (prev.labelY + minGap / 2) - (curr.labelY - minGap / 2);
+          if (overlap > 0) {
+            curr.labelY = prev.labelY + minGap;
+            curr.bendY = curr.labelY;
+          }
+        }
+      };
+
+      arrangeGroup(labels.filter(l => l.side === 'right'));
+      arrangeGroup(labels.filter(l => l.side === 'left'));
+    }
+
     return (
-      <g key={`label-${index}`}>
-        {/* 连接线 - 每个扇区一条 */}
-        <polyline
-          points={`${edgeX},${edgeY} ${bendX},${bendY} ${labelX},${labelY}`}
-          fill="none"
-          stroke={itemColor}
-          strokeWidth={1}
-          opacity={0.8}
-        />
-        {/* 标签名称 */}
-        <text
-          x={labelX}
-          y={labelY - labelFontSize / 2}
-          fill={labelColor}
-          textAnchor={textAnchor}
-          dominantBaseline="middle"
-          style={{ fontSize: `${labelFontSize}px` }}
-        >
-          {itemName}
-        </text>
-        {/* 数值 */}
-        <text
-          x={labelX}
-          y={labelY + labelFontSize / 2 + 2}
-          fill={valueColor}
-          textAnchor={textAnchor}
-          dominantBaseline="middle"
-          style={{ fontSize: `${valueFontSize}px`, fontWeight: 600 }}
-        >
-          {formattedValue}
-        </text>
+      <g className="donut-labels">
+        {labels.map((lb) => {
+          const formattedValue = formatValue(lb.value);
+          const percentText = `${(lb.percent * 100).toFixed(1)}%`;
+
+          if (position === 'inside') {
+            return (
+              <g key={`dlabel-${lb.index}`}>
+                <text
+                  x={lb.labelX}
+                  y={lb.labelY - labelFontSize * 0.4}
+                  fill={labelColor}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  style={{ fontSize: `${labelFontSize}px`, pointerEvents: 'none' }}
+                >
+                  {lb.name}
+                </text>
+                <text
+                  x={lb.labelX}
+                  y={lb.labelY + labelFontSize * 0.7 + 2}
+                  fill={valueColor}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  style={{ fontSize: `${valueFontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
+                >
+                  {formattedValue}
+                </text>
+              </g>
+            );
+          }
+
+          // 外部标签：引导线 + 文字
+          return (
+            <g key={`dlabel-${lb.index}`}>
+              {/* 引导线：扇区边缘 → 拐点 → 标签 */}
+              <polyline
+                points={`${lb.edgeX},${lb.edgeY} ${lb.bendX},${lb.bendY} ${lb.labelX},${lb.labelY}`}
+                fill="none"
+                stroke={lb.color}
+                strokeWidth={1}
+                opacity={0.7}
+                style={{ pointerEvents: 'none' }}
+              />
+              {/* 引导线末端小圆点 */}
+              <circle
+                cx={lb.edgeX}
+                cy={lb.edgeY}
+                r={2}
+                fill={lb.color}
+                style={{ pointerEvents: 'none' }}
+              />
+              {/* 名称 */}
+              <text
+                x={lb.labelX}
+                y={lb.labelY - labelFontSize * 0.15}
+                fill={labelColor}
+                textAnchor={lb.textAnchor}
+                dominantBaseline="middle"
+                style={{ fontSize: `${labelFontSize}px`, pointerEvents: 'none' }}
+              >
+                {lb.name}
+              </text>
+              {/* 数值 + 百分比 */}
+              <text
+                x={lb.labelX}
+                y={lb.labelY + labelFontSize * 0.95}
+                fill={valueColor}
+                textAnchor={lb.textAnchor}
+                dominantBaseline="middle"
+                style={{ fontSize: `${valueFontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
+              >
+                {formattedValue} ({percentText})
+              </text>
+            </g>
+          );
+        })}
       </g>
     );
   };
@@ -1552,8 +1568,9 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           nameKey="name"
           paddingAngle={2}
           strokeWidth={0}
-          label={config.showDataLabel ? renderCustomLabel : false}
+          label={false}
           labelLine={false}
+          isAnimationActive={false}
         >
           {chartData.map((entry, index) => {
             const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
@@ -1561,6 +1578,14 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
             return <Cell key={`cell-${index}`} fill={fillValue} fillOpacity={fillOpacity} />;
           })}
         </Pie>
+        {/* 自定义标签层 - 通过 Customized 获取 viewBox 参数 */}
+        <Customized component={(props: any) => {
+          const offset = props?.offset;
+          if (!offset) return null;
+          const cx = offset.left + offset.width / 2;
+          const cy = offset.top + offset.height / 2;
+          return renderDonutLabels({ cx, cy, width: offset.width, height: offset.height });
+        }} />
         {showLabel && (
           <Tooltip
             contentStyle={{
@@ -1570,7 +1595,10 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
               color: '#fff',
               fontSize: '12px',
             }}
-            formatter={(value: number, name: string) => [`${formatValue(value)}`, name]}
+            formatter={(value: number, name: string) => {
+              const pct = total > 0 ? ((value / total) * 100).toFixed(1) : '0';
+              return [`${formatValue(value)} (${pct}%)`, name];
+            }}
           />
         )}
         {showLegend && <Legend {...legendProps} />}
