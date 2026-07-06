@@ -364,6 +364,20 @@ export interface DonutChartConfig {
   showLabel: boolean;
   centerText: string;
   centerValue: string;
+  // 中心文本样式
+  showCenterText?: boolean;
+  centerTextFontSize?: number;
+  centerTextColor?: string;
+  centerTextFontFamily?: string;
+  centerTextFontWeight?: number;
+  centerTextOpacity?: number;
+  // 中心数值样式
+  showCenterValue?: boolean;
+  centerValueFontSize?: number;
+  centerValueColor?: string;
+  centerValueFontFamily?: string;
+  centerValueFontWeight?: number;
+  centerValueOpacity?: number;
   // Data source
   dataSource?: DataSourceConfig;
   // 颜色方案

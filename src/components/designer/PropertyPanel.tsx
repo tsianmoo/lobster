@@ -2137,6 +2137,223 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
           )}
         </div>
 
+        {/* 中心内容 */}
+        <div className="pt-2 border-t border-gray-200">
+          <label className="designer-label mb-1.5">中心内容</label>
+
+          {/* 中心数值 */}
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <label className="flex items-center gap-1 cursor-pointer">
+              <input
+                type="checkbox"
+                className="w-3 h-3 accent-blue-500"
+                checked={config.showCenterValue !== false}
+                onChange={(e) => updateConfig(component.id, { ...config, showCenterValue: e.target.checked } as DonutChartConfig)}
+              />
+              <span className="designer-label text-[10px]">显示数值</span>
+            </label>
+          </div>
+          {(config.showCenterValue !== false) && (
+            <div className="mb-2 pl-1 border-l-2 border-blue-100 ml-0.5 space-y-1.5">
+              <div>
+                <span className="text-[9px] text-gray-500">数值文本（留空显示合计）</span>
+                <input
+                  className="designer-input w-full text-[11px] mt-0.5"
+                  value={config.centerValue || ''}
+                  onChange={(e) => updateConfig(component.id, { ...config, centerValue: e.target.value } as DonutChartConfig)}
+                  placeholder="自动显示合计"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <div>
+                  <span className="text-[9px] text-gray-500">字号</span>
+                  <input
+                    type="number"
+                    className="designer-input w-full"
+                    min="10"
+                    max="48"
+                    value={config.centerValueFontSize || 24}
+                    onChange={(e) => updateConfig(component.id, { ...config, centerValueFontSize: Number(e.target.value) } as DonutChartConfig)}
+                  />
+                </div>
+                <div>
+                  <span className="text-[9px] text-gray-500">颜色</span>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <input
+                      type="color"
+                      className="w-6 h-6 rounded border border-gray-200 cursor-pointer"
+                      value={config.centerValueColor || '#e2e8f0'}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerValueColor: e.target.value } as DonutChartConfig)}
+                    />
+                    <input
+                      className="designer-input flex-1 text-[11px]"
+                      value={config.centerValueColor || '#e2e8f0'}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerValueColor: e.target.value } as DonutChartConfig)}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <div className="relative">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
+                  <select
+                    className="designer-input w-full !pl-9 text-[11px]"
+                    value={config.centerValueFontWeight || 700}
+                    onChange={(e) => updateConfig(component.id, { ...config, centerValueFontWeight: Number(e.target.value) } as DonutChartConfig)}
+                  >
+                    <option value={100}>极细</option>
+                    <option value={200}>特细</option>
+                    <option value={300}>细体</option>
+                    <option value={400}>常规</option>
+                    <option value={500}>中等</option>
+                    <option value={600}>半粗</option>
+                    <option value={700}>粗体</option>
+                    <option value={800}>特粗</option>
+                    <option value={900}>极粗</option>
+                  </select>
+                </div>
+                <div>
+                  <span className="text-[9px] text-gray-500">透明度</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="range"
+                      className="flex-1 h-1 accent-blue-500"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value={config.centerValueOpacity ?? 1}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerValueOpacity: Number(e.target.value) } as DonutChartConfig)}
+                    />
+                    <span className="text-[10px] text-gray-500 w-7 text-right tabular-nums">{Math.round((config.centerValueOpacity ?? 1) * 100)}%</span>
+                  </div>
+                </div>
+              </div>
+              <div className="relative">
+                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                <select
+                  className="designer-input w-full !pl-9 text-[11px]"
+                  value={config.centerValueFontFamily || 'inherit'}
+                  onChange={(e) => updateConfig(component.id, { ...config, centerValueFontFamily: e.target.value } as DonutChartConfig)}
+                >
+                  <option value="inherit">系统默认</option>
+                  <option value="Inter, sans-serif">Inter</option>
+                  <option value="'PingFang SC', sans-serif">苹方</option>
+                  <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                  <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                  <option value="'Courier New', monospace">等宽</option>
+                  <option value="Georgia, serif">衬线体</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {/* 中心文本 */}
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <label className="flex items-center gap-1 cursor-pointer">
+              <input
+                type="checkbox"
+                className="w-3 h-3 accent-blue-500"
+                checked={config.showCenterText !== false}
+                onChange={(e) => updateConfig(component.id, { ...config, showCenterText: e.target.checked } as DonutChartConfig)}
+              />
+              <span className="designer-label text-[10px]">显示文本</span>
+            </label>
+          </div>
+          {(config.showCenterText !== false) && (
+            <div className="pl-1 border-l-2 border-blue-100 ml-0.5 space-y-1.5">
+              <div>
+                <span className="text-[9px] text-gray-500">文本内容</span>
+                <input
+                  className="designer-input w-full text-[11px] mt-0.5"
+                  value={config.centerText || ''}
+                  onChange={(e) => updateConfig(component.id, { ...config, centerText: e.target.value } as DonutChartConfig)}
+                  placeholder="如：总计"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <div>
+                  <span className="text-[9px] text-gray-500">字号</span>
+                  <input
+                    type="number"
+                    className="designer-input w-full"
+                    min="8"
+                    max="32"
+                    value={config.centerTextFontSize || 14}
+                    onChange={(e) => updateConfig(component.id, { ...config, centerTextFontSize: Number(e.target.value) } as DonutChartConfig)}
+                  />
+                </div>
+                <div>
+                  <span className="text-[9px] text-gray-500">颜色</span>
+                  <div className="flex items-center gap-1 mt-0.5">
+                    <input
+                      type="color"
+                      className="w-6 h-6 rounded border border-gray-200 cursor-pointer"
+                      value={config.centerTextColor || '#94a3b8'}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerTextColor: e.target.value } as DonutChartConfig)}
+                    />
+                    <input
+                      className="designer-input flex-1 text-[11px]"
+                      value={config.centerTextColor || '#94a3b8'}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerTextColor: e.target.value } as DonutChartConfig)}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <div className="relative">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
+                  <select
+                    className="designer-input w-full !pl-9 text-[11px]"
+                    value={config.centerTextFontWeight || 400}
+                    onChange={(e) => updateConfig(component.id, { ...config, centerTextFontWeight: Number(e.target.value) } as DonutChartConfig)}
+                  >
+                    <option value={100}>极细</option>
+                    <option value={200}>特细</option>
+                    <option value={300}>细体</option>
+                    <option value={400}>常规</option>
+                    <option value={500}>中等</option>
+                    <option value={600}>半粗</option>
+                    <option value={700}>粗体</option>
+                    <option value={800}>特粗</option>
+                    <option value={900}>极粗</option>
+                  </select>
+                </div>
+                <div>
+                  <span className="text-[9px] text-gray-500">透明度</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="range"
+                      className="flex-1 h-1 accent-blue-500"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value={config.centerTextOpacity ?? 1}
+                      onChange={(e) => updateConfig(component.id, { ...config, centerTextOpacity: Number(e.target.value) } as DonutChartConfig)}
+                    />
+                    <span className="text-[10px] text-gray-500 w-7 text-right tabular-nums">{Math.round((config.centerTextOpacity ?? 1) * 100)}%</span>
+                  </div>
+                </div>
+              </div>
+              <div className="relative">
+                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                <select
+                  className="designer-input w-full !pl-9 text-[11px]"
+                  value={config.centerTextFontFamily || 'inherit'}
+                  onChange={(e) => updateConfig(component.id, { ...config, centerTextFontFamily: e.target.value } as DonutChartConfig)}
+                >
+                  <option value="inherit">系统默认</option>
+                  <option value="Inter, sans-serif">Inter</option>
+                  <option value="'PingFang SC', sans-serif">苹方</option>
+                  <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                  <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                  <option value="'Courier New', monospace">等宽</option>
+                  <option value="Georgia, serif">衬线体</option>
+                </select>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* 颜色方案 */}
         <div className="pt-2 border-t border-gray-200">
           <label className="designer-label mb-1.5">颜色方案</label>

@@ -1655,24 +1655,38 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           />
         )}
         {showLegend && <Legend {...legendProps} />}
-        <text
-          x="50%"
-          y="48%"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          className="fill-gray-800"
-          style={{ fontSize: '18px', fontWeight: 700 }}
-        >
-          {config.centerValue || total.toLocaleString()}
-        </text>
-        {config.centerText && (
+        {/* 中心数值 - 水平垂直居中 */}
+        {(config.showCenterValue !== false) && (
           <text
             x="50%"
-            y="58%"
+            y={config.showCenterText !== false ? '45%' : '50%'}
             textAnchor="middle"
             dominantBaseline="middle"
-            className="fill-gray-400"
-            style={{ fontSize: '11px' }}
+            style={{
+              fontSize: `${config.centerValueFontSize || 24}px`,
+              fontWeight: config.centerValueFontWeight || 700,
+              fontFamily: config.centerValueFontFamily || 'inherit',
+              opacity: config.centerValueOpacity ?? 1,
+              fill: config.centerValueColor || '#e2e8f0',
+            }}
+          >
+            {config.centerValue || total.toLocaleString()}
+          </text>
+        )}
+        {/* 中心文本标签 - 水平垂直居中，位于数值下方 */}
+        {(config.showCenterText !== false) && config.centerText && (
+          <text
+            x="50%"
+            y={config.showCenterValue !== false ? '57%' : '50%'}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            style={{
+              fontSize: `${config.centerTextFontSize || 14}px`,
+              fontWeight: config.centerTextFontWeight || 400,
+              fontFamily: config.centerTextFontFamily || 'inherit',
+              opacity: config.centerTextOpacity ?? 1,
+              fill: config.centerTextColor || '#94a3b8',
+            }}
           >
             {config.centerText}
           </text>

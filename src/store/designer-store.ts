@@ -242,6 +242,18 @@ function getDefaultConfig(type: ComponentType): ComponentConfig {
         legendPosition: 'bottom',
         centerText: '总计',
         centerValue: '',
+        showCenterText: true,
+        centerTextFontSize: 14,
+        centerTextColor: '#94a3b8',
+        centerTextFontFamily: '',
+        centerTextFontWeight: 400,
+        centerTextOpacity: 1,
+        showCenterValue: true,
+        centerValueFontSize: 24,
+        centerValueColor: '#e2e8f0',
+        centerValueFontFamily: '',
+        centerValueFontWeight: 700,
+        centerValueOpacity: 1,
       };
     case 'pie-chart':
       return {
