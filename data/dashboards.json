@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:19:27.711Z",
+    "updatedAt": "2026-07-06T09:24:55.955Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -66,7 +66,7 @@
           "borderWidth": 0,
           "borderStyle": "solid",
           "borderOpacity": 1,
-          "backgroundOpacity": 1,
+          "backgroundOpacity": 0.47,
           "backgroundImage": "",
           "backgroundImageOpacity": 1,
           "titleColor": "#1f2937",
@@ -253,15 +253,17 @@
               "fillPattern": "diagonal-stripes",
               "patternBackgroundOpacity": 0,
               "opacity": 1,
-              "patternForegroundColor": "#FFFFFF",
-              "patternSize": 5,
-              "patternStrokeWidth": 1
+              "patternForegroundColor": "#22C55E",
+              "patternSize": 6,
+              "patternStrokeWidth": 1.5
             },
             {
               "fillPattern": "diagonal-stripes",
-              "patternForegroundColor": "#3651DE",
+              "patternForegroundColor": "#D946EF",
               "patternBackgroundOpacity": 0,
-              "patternSize": 6
+              "patternSize": 6,
+              "patternOpacity": 1,
+              "patternStrokeWidth": 1.5
             }
           ]
         },
@@ -1387,7 +1389,7 @@
           "titleStyle": {
             "padding": 0,
             "fontSize": 14,
-            "color": "#000000",
+            "color": "#FFFFFF",
             "fontFamily": "inherit",
             "opacity": 1,
             "fontWeight": 400,
@@ -1398,13 +1400,13 @@
             "verticalAlign": "center"
           },
           "showTitle": true,
-          "backgroundOpacity": 1,
-          "backgroundColor": "#BA4747",
+          "backgroundOpacity": 0.42,
+          "backgroundColor": "#84CC16",
           "backgroundType": "color",
           "valueStyle": {
             "padding": 0,
             "fontSize": 42,
-            "color": "#000000",
+            "color": "#FFFFFF",
             "fontFamily": "inherit",
             "opacity": 100,
             "fontWeight": 300,
@@ -1413,7 +1415,7 @@
           }
         },
         "chartStyle": {
-          "backgroundColor": "#A14646",
+          "backgroundColor": "#3B82F6",
           "borderRadius": 8,
           "padding": 0,
           "borderColor": "#d1d5db",
