@@ -29,6 +29,7 @@ import type {
 import { useRef } from 'react';
 import { ColorPicker } from '@/components/ui/color-picker';
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
+import { DataSourceConfigSection } from './DataSourceConfigSection';
 import {
   Palette,
   Type,
@@ -4464,6 +4465,10 @@ function DataTab({ component }: { component: NonNullable<ReturnType<typeof useDe
 
   if (component.type === 'date-range') {
     return <DateRangeConfigPanel component={component} updateConfig={updateConfig} />;
+  }
+
+  if (component.type === 'table') {
+    return <DataSourceConfigSection component={component} updateConfig={updateConfig} />;
   }
 
   return null;
