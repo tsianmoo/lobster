@@ -847,13 +847,19 @@ export const useDesignerStore = create<DesignerState & DesignerActions>((set, ge
     const finalParentId = parentId || undefined;
     const finalParentTab = parentTab;
 
+    // 文本类组件默认不应用悬停效果，避免编辑后出现阴影
+    const noHoverTypes: ComponentType[] = ['text', 'date', 'button', 'search', 'select'];
+    const componentStyle = noHoverTypes.includes(type)
+      ? { ...defaultStyle, hoverEffect: 'none' as const }
+      : defaultStyle;
+
     const newComponent: DesignerComponent = {
       id,
       type,
       position: { x: centerX, y: centerY },
       size: defaultSize,
       config: getDefaultConfig(type),
-      chartStyle: defaultStyle,
+      chartStyle: componentStyle,
       axisConfig: { ...DEFAULT_AXIS_CONFIG },
       visible: true,
       locked: false,

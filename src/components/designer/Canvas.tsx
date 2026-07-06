@@ -2222,6 +2222,9 @@ function ComponentWrapper({
   // 计算悬停样式 - 必须在早期返回之前调用
   const hoverStyles = useMemo(() => {
     if (!isHovered || isPreview || isDragging) return {};
+    // 文本类组件不应用悬停效果，避免编辑后出现阴影
+    const noHoverTypes = ['text', 'date', 'button', 'search', 'select'];
+    if (noHoverTypes.includes(component.type)) return {};
     
     const effect = component.chartStyle.hoverEffect || 'none';
     const duration = component.chartStyle.transitionDuration || 300;

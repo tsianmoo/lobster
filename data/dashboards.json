@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T10:03:18.713Z",
+    "updatedAt": "2026-07-06T10:21:49.488Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1853,20 +1853,22 @@
         "config": {
           "columns": [
             {
-              "key": "name",
-              "title": "名称"
+              "key": "单据日期",
+              "title": "单据日期",
+              "width": 100,
+              "align": "left"
             },
             {
-              "key": "sales",
-              "title": "销量"
+              "key": "店仓",
+              "title": "店仓",
+              "width": 100,
+              "align": "left"
             },
             {
-              "key": "growth",
-              "title": "增长率"
-            },
-            {
-              "key": "status",
-              "title": "状态"
+              "key": "求和项:成交金额",
+              "title": "求和项:成交金额",
+              "width": 100,
+              "align": "left"
             }
           ],
           "data": [
@@ -1911,48 +1913,14 @@
           "bordered": false,
           "dataSource": {
             "type": "table",
-            "staticData": [
-              {
-                "id": "1",
-                "name": "产品A",
-                "sales": 1234,
-                "growth": "12.5%",
-                "status": "活跃"
-              },
-              {
-                "id": "2",
-                "name": "产品B",
-                "sales": 2341,
-                "growth": "8.2%",
-                "status": "活跃"
-              },
-              {
-                "id": "3",
-                "name": "产品C",
-                "sales": 987,
-                "growth": "-3.1%",
-                "status": "暂停"
-              },
-              {
-                "id": "4",
-                "name": "产品D",
-                "sales": 3456,
-                "growth": "22.1%",
-                "status": "活跃"
-              },
-              {
-                "id": "5",
-                "name": "产品E",
-                "sales": 1890,
-                "growth": "5.7%",
-                "status": "审核"
-              }
-            ],
-            "refreshInterval": 0,
             "tableConfig": {
               "tableId": "table_1782462853201_baf0ry5sb",
               "xAxisField": "",
-              "yAxisFields": [],
+              "yAxisFields": [
+                "单据日期",
+                "店仓",
+                "求和项:成交金额"
+              ],
               "dimensions": [
                 {
                   "id": "field_1783332155840_yjcag6f6u",
@@ -1969,11 +1937,12 @@
               ]
             }
           },
-          "headerHeight": 32
+          "headerHeight": 32,
+          "showIndex": true
         },
         "chartStyle": {
           "backgroundColor": "#ffffff",
-          "borderRadius": 8,
+          "borderRadius": 0,
           "padding": 0,
           "borderColor": "#d1d5db",
           "borderWidth": 0,
