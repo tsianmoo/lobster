@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:09:29.862Z",
+    "updatedAt": "2026-07-06T09:13:57.627Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1588,8 +1588,8 @@
           "y": 256
         },
         "size": {
-          "width": 656,
-          "height": 464
+          "width": 480,
+          "height": 312
         },
         "config": {
           "data": [
@@ -1614,8 +1614,8 @@
               "color": "#86efac"
             }
           ],
-          "innerRadius": 91,
-          "outerRadius": 123,
+          "innerRadius": 69,
+          "outerRadius": 86,
           "showLabel": true,
           "showLegend": true,
           "legendPosition": "left",

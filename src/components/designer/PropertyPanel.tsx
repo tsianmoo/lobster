@@ -1957,30 +1957,6 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                 </select>
               </div>
 
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] text-gray-500">允许重叠</span>
-                <button
-                  className={`w-7 h-4 rounded-full transition-colors ${config.allowOverlap === true ? 'bg-blue-500' : 'bg-gray-300'}`}
-                  onClick={() => updateConfig(component.id, { ...config, allowOverlap: !(config.allowOverlap === true) } as DonutChartConfig)}
-                >
-                  <div className={`w-3 h-3 rounded-full bg-white transition-transform ${config.allowOverlap === true ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
-                </button>
-              </div>
-
-              {config.allowOverlap !== true && (
-                <div className="relative">
-                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">重叠处理</span>
-                  <select
-                    className="designer-input w-full !pl-10"
-                    value={config.overlapMode || 'hide'}
-                    onChange={(e) => updateConfig(component.id, { ...config, overlapMode: e.target.value as 'adjust' | 'hide' } as DonutChartConfig)}
-                  >
-                    <option value="adjust">自动调整位置</option>
-                    <option value="hide">隐藏重叠标签</option>
-                  </select>
-                </div>
-              )}
-
               <div className="pt-2 border-t border-gray-100">
                 <label className="designer-label text-[10px] mb-1">标签样式</label>
                 <div className="grid grid-cols-2 gap-1.5">

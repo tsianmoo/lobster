@@ -1196,7 +1196,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
         color: config.data[i]?.color || ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#84cc16', '#f97316'][i % 8],
       }))
     : config.data;
-  const { innerRadius = 60, outerRadius = 80, showLabel = true } = config;
+  const { innerRadius = 60, outerRadius = 80, showDataLabel = false } = config;
 
   const total = chartData.reduce((sum, item) => sum + Number(item.value), 0);
 
@@ -1433,8 +1433,8 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
       currentAngle += sectorAngle;
     });
 
-    // 外部标签防重叠：按左右分组，纵向排列
-    if (position === 'outside' && config.allowOverlap !== true) {
+    // 外部标签防重叠：按左右分组，纵向排列（始终启用）
+    if (position === 'outside') {
       const lineHeight = Math.max(labelFontSize, valueFontSize) + 6;
       const minGap = lineHeight + 2;
       const overlapMode = config.overlapMode || 'adjust';
@@ -1618,7 +1618,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           label={false}
           labelLine={false}
           isAnimationActive={false}
-          {...(showLabel ? { activeShape: renderActiveShape } : {})}
+          {...(showDataLabel ? { activeShape: renderActiveShape } : {})}
         >
           {chartData.map((entry, index) => {
             const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
@@ -1635,7 +1635,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
           return renderDonutLabels({ cx, cy, width: offset.width, height: offset.height });
         }} />
         {/* 不显示标签时才显示 Tooltip（白底黑字） */}
-        {!showLabel && (
+        {!showDataLabel && (
           <Tooltip
             contentStyle={{
               backgroundColor: '#ffffff',
