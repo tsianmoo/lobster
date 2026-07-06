@@ -1342,6 +1342,14 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     const valueColor = config.valueColor || '#333333';
     const oRadius = outerRadius;
 
+    // 新增样式字段
+    const labelFontWeight = config.labelFontWeight || 400;
+    const labelFontFamily = config.labelFontFamily || 'inherit';
+    const labelOpacity = config.labelOpacity ?? 1;
+    const valueFontWeight = config.valueFontWeight || 600;
+    const valueFontFamily = config.valueFontFamily || 'inherit';
+    const valueOpacity = config.valueOpacity ?? 1;
+
     // 手动计算每个扇区的角度（和 Recharts Pie 一致的角度系统）
     // Recharts Pie: startAngle 默认 0（对应12点方向），顺时针增加
     // 转换到 SVG 坐标: x = cx + r*cos(-angle*rad), y = cy + r*sin(-angle*rad)
@@ -1361,6 +1369,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
       side: 'left' | 'right';
       textAnchor: 'start' | 'end';
       originalY: number;
+      visible: boolean;
     }
 
     const labels: LabelInfo[] = [];
@@ -1417,15 +1426,17 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
         side: (labelX >= cx) ? 'right' : 'left',
         textAnchor: (labelX >= cx) ? 'start' : 'end',
         originalY: labelY,
+        visible: true,
       });
 
       currentAngle += sectorAngle;
     });
 
     // 外部标签防重叠：按左右分组，纵向排列
-    if (position === 'outside' && config.allowOverlap === false) {
+    if (position === 'outside' && config.allowOverlap !== true) {
       const lineHeight = Math.max(labelFontSize, valueFontSize) + 6;
       const minGap = lineHeight + 2;
+      const overlapMode = config.overlapMode || 'adjust';
 
       const arrangeGroup = (group: LabelInfo[]) => {
         if (group.length <= 1) return;
@@ -1466,6 +1477,15 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
             curr.bendY = curr.labelY;
           }
         }
+
+        // hide 模式：标记超出边界的标签为不可见
+        if (overlapMode === 'hide') {
+          group.forEach(l => {
+            if (l.labelY + minGap / 2 > maxY + 5 || l.labelY - minGap / 2 < minY - 5) {
+              l.visible = false;
+            }
+          });
+        }
       };
 
       arrangeGroup(labels.filter(l => l.side === 'right'));
@@ -1474,7 +1494,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
 
     return (
       <g className="donut-labels">
-        {labels.map((lb) => {
+        {labels.filter(lb => lb.visible).map((lb) => {
           const formattedValue = formatValue(lb.value);
           const percentText = `${(lb.percent * 100).toFixed(1)}%`;
 
@@ -1487,7 +1507,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
                   fill={labelColor}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ fontSize: `${labelFontSize}px`, pointerEvents: 'none' }}
+                  style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity, pointerEvents: 'none' }}
                 >
                   {lb.name}
                 </text>
@@ -1497,7 +1517,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
                   fill={valueColor}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ fontSize: `${valueFontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
+                  style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity, pointerEvents: 'none' }}
                 >
                   {formattedValue}
                 </text>
@@ -1532,7 +1552,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
                 fill={labelColor}
                 textAnchor={lb.textAnchor}
                 dominantBaseline="middle"
-                style={{ fontSize: `${labelFontSize}px`, pointerEvents: 'none' }}
+                style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity, pointerEvents: 'none' }}
               >
                 {lb.name}
               </text>
@@ -1543,7 +1563,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
                 fill={valueColor}
                 textAnchor={lb.textAnchor}
                 dominantBaseline="middle"
-                style={{ fontSize: `${valueFontSize}px`, fontWeight: 600, pointerEvents: 'none' }}
+                style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity, pointerEvents: 'none' }}
               >
                 {formattedValue} ({percentText})
               </text>

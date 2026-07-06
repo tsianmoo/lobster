@@ -386,9 +386,15 @@ export interface DonutChartConfig {
   // 标签样式
   labelFontSize?: number;
   labelColor?: string;
+  labelFontWeight?: number;
+  labelFontFamily?: string;
+  labelOpacity?: number;
   // 数值样式
   valueFontSize?: number;
   valueColor?: string;
+  valueFontWeight?: number;
+  valueFontFamily?: string;
+  valueOpacity?: number;
   valueFormat?: 'normal' | 'thousand' | 'tenThousand';
   valueDecimal?: number;
 }

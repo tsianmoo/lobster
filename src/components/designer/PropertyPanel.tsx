@@ -1913,7 +1913,7 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
               type="number"
               className="designer-input w-full !pl-10"
               min="40"
-              max="120"
+              max="200"
               value={config.outerRadius || 80}
               onChange={(e) => updateConfig(component.id, { ...config, outerRadius: Number(e.target.value) } as DonutChartConfig)}
             />
@@ -2005,14 +2005,14 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
               <div className="flex items-center justify-between">
                 <span className="text-[10px] text-gray-500">允许重叠</span>
                 <button
-                  className={`w-7 h-4 rounded-full transition-colors ${config.allowOverlap !== false ? 'bg-blue-500' : 'bg-gray-300'}`}
-                  onClick={() => updateConfig(component.id, { ...config, allowOverlap: !config.allowOverlap } as DonutChartConfig)}
+                  className={`w-7 h-4 rounded-full transition-colors ${config.allowOverlap === true ? 'bg-blue-500' : 'bg-gray-300'}`}
+                  onClick={() => updateConfig(component.id, { ...config, allowOverlap: !(config.allowOverlap === true) } as DonutChartConfig)}
                 >
-                  <div className={`w-3 h-3 rounded-full bg-white transition-transform ${config.allowOverlap !== false ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
+                  <div className={`w-3 h-3 rounded-full bg-white transition-transform ${config.allowOverlap === true ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
                 </button>
               </div>
 
-              {config.allowOverlap === false && (
+              {config.allowOverlap !== true && (
                 <div className="relative">
                   <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">重叠处理</span>
                   <select
@@ -2049,6 +2049,48 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                     />
                   </div>
                 </div>
+                <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+                  <div className="relative">
+                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
+                    <select
+                      className="designer-input w-full !pl-9 text-[11px]"
+                      value={config.labelFontWeight || 400}
+                      onChange={(e) => updateConfig(component.id, { ...config, labelFontWeight: Number(e.target.value) } as DonutChartConfig)}
+                    >
+                      <option value={400}>常规</option>
+                      <option value={500}>中等</option>
+                      <option value={600}>半粗</option>
+                      <option value={700}>粗体</option>
+                    </select>
+                  </div>
+                  <div className="relative">
+                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                    <select
+                      className="designer-input w-full !pl-9 text-[11px]"
+                      value={config.labelFontFamily || 'inherit'}
+                      onChange={(e) => updateConfig(component.id, { ...config, labelFontFamily: e.target.value } as DonutChartConfig)}
+                    >
+                      <option value="inherit">默认</option>
+                      <option value="Inter, sans-serif">Inter</option>
+                      <option value="'PingFang SC', sans-serif">苹方</option>
+                      <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                      <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                      <option value="'Courier New', monospace">等宽</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span className="text-[9px] text-gray-500">透明度</span>
+                    <input
+                      type="number"
+                      className="designer-input w-full"
+                      min="0"
+                      max="1"
+                      step="0.1"
+                      value={config.labelOpacity ?? 1}
+                      onChange={(e) => updateConfig(component.id, { ...config, labelOpacity: Number(e.target.value) } as DonutChartConfig)}
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="pt-2 border-t border-gray-100">
@@ -2071,6 +2113,48 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                       value={config.valueColor || '#333333'}
                       onChange={(color) => updateConfig(component.id, { ...config, valueColor: color } as DonutChartConfig)}
                       showOpacity={false}
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+                  <div className="relative">
+                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
+                    <select
+                      className="designer-input w-full !pl-9 text-[11px]"
+                      value={config.valueFontWeight || 600}
+                      onChange={(e) => updateConfig(component.id, { ...config, valueFontWeight: Number(e.target.value) } as DonutChartConfig)}
+                    >
+                      <option value={400}>常规</option>
+                      <option value={500}>中等</option>
+                      <option value={600}>半粗</option>
+                      <option value={700}>粗体</option>
+                    </select>
+                  </div>
+                  <div className="relative">
+                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                    <select
+                      className="designer-input w-full !pl-9 text-[11px]"
+                      value={config.valueFontFamily || 'inherit'}
+                      onChange={(e) => updateConfig(component.id, { ...config, valueFontFamily: e.target.value } as DonutChartConfig)}
+                    >
+                      <option value="inherit">默认</option>
+                      <option value="Inter, sans-serif">Inter</option>
+                      <option value="'PingFang SC', sans-serif">苹方</option>
+                      <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                      <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                      <option value="'Courier New', monospace">等宽</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span className="text-[9px] text-gray-500">透明度</span>
+                    <input
+                      type="number"
+                      className="designer-input w-full"
+                      min="0"
+                      max="1"
+                      step="0.1"
+                      value={config.valueOpacity ?? 1}
+                      onChange={(e) => updateConfig(component.id, { ...config, valueOpacity: Number(e.target.value) } as DonutChartConfig)}
                     />
                   </div>
                 </div>
