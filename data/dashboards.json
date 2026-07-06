@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:38:45.057Z",
+    "updatedAt": "2026-07-06T09:50:10.430Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1956,7 +1956,8 @@
               "dimensions": [],
               "measures": []
             }
-          }
+          },
+          "headerHeight": 32
         },
         "chartStyle": {
           "backgroundColor": "#ffffff",

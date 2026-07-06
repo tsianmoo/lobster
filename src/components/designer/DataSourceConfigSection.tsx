@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Database, RefreshCw, AlertCircle } from 'lucide-react';
-import type { DesignerComponent, DataSourceConfig, TableDataSourceConfig, ComponentType } from '@/types/designer';
+import { Database, RefreshCw, AlertCircle, ChevronLeft, ChevronRight, Plus, GripVertical } from 'lucide-react';
+import type { DesignerComponent, DataSourceConfig, TableDataSourceConfig, TableConfig, ComponentType } from '@/types/designer';
 
 interface DataSourceConfigSectionProps {
   component: DesignerComponent;
@@ -237,6 +237,7 @@ export function DataSourceConfigSection({ component, updateConfig }: DataSourceC
                 </div>
 
                 {/* 数据行数限制 */}
+                {component.type !== 'table' && (
                 <div>
                   <label className="designer-label">数据行数限制（0 = 不限制）</label>
                   <input
@@ -247,6 +248,12 @@ export function DataSourceConfigSection({ component, updateConfig }: DataSourceC
                     min="0"
                   />
                 </div>
+                )}
+
+                {/* 表格组件：列配置 */}
+                {component.type === 'table' && selectedTable && (
+                  <TableColumnConfig component={component} selectedTable={selectedTable} updateConfig={updateConfig} />
+                )}
 
                 {/* 刷新按钮 */}
                 <button
@@ -270,6 +277,125 @@ export function DataSourceConfigSection({ component, updateConfig }: DataSourceC
             API 数据源配置暂未实现，请使用数据表数据源
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ===== 表格组件列配置（数据源面板内） ===== */
+function TableColumnConfig({ component, selectedTable, updateConfig }: {
+  component: DesignerComponent;
+  selectedTable: DataTable;
+  updateConfig: (id: string, config: any) => void;
+}) {
+  const config = component.config as TableConfig;
+  const columns = config.columns || [];
+  const availableFields = selectedTable.columns.filter(
+    col => !columns.some(c => c.key === col)
+  );
+
+  const addColumn = (field: string) => {
+    if (columns.some(c => c.key === field)) return;
+    const newCols = [...columns, { key: field, title: field, width: 100, align: 'left' as const }];
+    updateConfig(component.id, { ...config, columns: newCols } as TableConfig);
+  };
+
+  const removeColumn = (key: string) => {
+    const newCols = columns.filter(c => c.key !== key);
+    updateConfig(component.id, { ...config, columns: newCols } as TableConfig);
+  };
+
+  const moveColumn = (index: number, direction: -1 | 1) => {
+    const newIndex = index + direction;
+    if (newIndex < 0 || newIndex >= columns.length) return;
+    const newCols = [...columns];
+    [newCols[index], newCols[newIndex]] = [newCols[newIndex], newCols[index]];
+    updateConfig(component.id, { ...config, columns: newCols } as TableConfig);
+  };
+
+  const updateColumnTitle = (key: string, title: string) => {
+    const newCols = columns.map(c => c.key === key ? { ...c, title } : c);
+    updateConfig(component.id, { ...config, columns: newCols } as TableConfig);
+  };
+
+  return (
+    <div className="space-y-2">
+      <label className="designer-label flex items-center justify-between">
+        <span>列配置</span>
+        <span className="text-[10px] text-gray-400">{columns.length} 列</span>
+      </label>
+
+      {/* 已添加的列 */}
+      {columns.length > 0 && (
+        <div className="space-y-1.5">
+          {columns.map((col, index) => (
+            <div
+              key={col.key}
+              className="flex items-center gap-1.5 p-1.5 border border-gray-200 rounded-md bg-gray-50/50 group"
+            >
+              <GripVertical size={12} className="text-gray-300 flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <input
+                  type="text"
+                  className="w-full text-xs bg-transparent border-none outline-none text-gray-700 truncate px-0.5"
+                  value={col.title}
+                  onChange={(e) => updateColumnTitle(col.key, e.target.value)}
+                />
+                <div className="text-[10px] text-gray-400 px-0.5 truncate">{col.key}</div>
+              </div>
+              <div className="flex items-center gap-0.5 flex-shrink-0">
+                <button
+                  onClick={() => moveColumn(index, -1)}
+                  disabled={index === 0}
+                  className="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 hover:bg-gray-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  title="左移"
+                >
+                  <ChevronLeft size={12} />
+                </button>
+                <button
+                  onClick={() => moveColumn(index, 1)}
+                  disabled={index === columns.length - 1}
+                  className="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-gray-600 hover:bg-gray-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  title="右移"
+                >
+                  <ChevronRight size={12} />
+                </button>
+                <button
+                  onClick={() => removeColumn(col.key)}
+                  className="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                  title="删除"
+                >
+                  <span className="text-xs">×</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 添加列 */}
+      {availableFields.length > 0 && (
+        <select
+          className="designer-select text-xs"
+          value=""
+          onChange={(e) => { if (e.target.value) addColumn(e.target.value); }}
+        >
+          <option value="">+ 添加列</option>
+          {availableFields.map(col => (
+            <option key={col} value={col}>{col}</option>
+          ))}
+        </select>
+      )}
+
+      {/* 显示序号 */}
+      <div className="flex items-center justify-between pt-1">
+        <span className="text-xs text-gray-500">显示序号</span>
+        <button
+          className={`w-9 h-5 rounded-full transition-colors ${config.showIndex ? 'bg-blue-500' : 'bg-gray-300'}`}
+          onClick={() => updateConfig(component.id, { ...config, showIndex: !config.showIndex } as TableConfig)}
+        >
+          <div className={`w-3.5 h-3.5 rounded-full bg-white transition-transform ${config.showIndex ? 'translate-x-4.5' : 'translate-x-0.5'}`} />
+        </button>
       </div>
     </div>
   );

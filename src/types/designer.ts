@@ -414,12 +414,14 @@ export interface DonutChartConfig {
 }
 
 export interface TableConfig {
-  columns: Array<{ key: string; title: string; width?: number }>;
+  columns: Array<{ key: string; title: string; width?: number; align?: 'left' | 'center' | 'right' }>;
   data: Array<Record<string, string | number>>;
   showHeader: boolean;
   striped: boolean;
   bordered: boolean;
   showIndex?: boolean; // 是否显示序号
+  headerHeight?: number; // 表头高度 (px)
+  rowHeight?: number; // 行高 (px)
   // Data source
   dataSource?: DataSourceConfig;
 }

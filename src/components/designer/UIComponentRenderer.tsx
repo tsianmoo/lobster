@@ -134,6 +134,9 @@ function TableRenderer({ component }: { component: DesignerComponent }) {
     );
   }
 
+  const headerHeight = config.headerHeight || 40;
+  const rowHeight = config.rowHeight || 36;
+
   return (
     <div className="w-full h-full overflow-auto designer-scrollbar">
       <table className="w-full text-xs" style={{ borderCollapse: 'collapse' }}>
@@ -142,11 +145,12 @@ function TableRenderer({ component }: { component: DesignerComponent }) {
             <tr>
               {config.showIndex && (
                 <th
-                  className="text-center font-medium px-3 py-2"
+                  className="text-center font-medium px-3"
                   style={{
                     borderBottom: '1px solid #e5e7eb',
                     color: '#6b7280',
                     width: 50,
+                    height: headerHeight,
                     background: '#f9fafb',
                   }}
                 >
@@ -156,12 +160,14 @@ function TableRenderer({ component }: { component: DesignerComponent }) {
               {config.columns.map((col) => (
                 <th
                   key={col.key}
-                  className="text-left font-medium px-3 py-2"
+                  className="font-medium px-3"
                   style={{
                     borderBottom: '1px solid #e5e7eb',
                     color: '#6b7280',
                     width: col.width,
+                    height: headerHeight,
                     background: '#f9fafb',
+                    textAlign: col.align || 'left',
                   }}
                 >
                   {col.title}
@@ -180,10 +186,11 @@ function TableRenderer({ component }: { component: DesignerComponent }) {
             >
               {config.showIndex && (
                 <td
-                  className="text-center px-3 py-2"
+                  className="text-center px-3"
                   style={{
                     borderBottom: config.bordered ? '1px solid #e5e7eb' : '1px solid #f3f4f6',
                     color: '#6b7280',
+                    height: rowHeight,
                   }}
                 >
                   {i + 1}
@@ -192,10 +199,12 @@ function TableRenderer({ component }: { component: DesignerComponent }) {
               {config.columns.map((col) => (
                 <td
                   key={col.key}
-                  className="px-3 py-2"
+                  className="px-3"
                   style={{
                     borderBottom: config.bordered ? '1px solid #e5e7eb' : '1px solid #f3f4f6',
                     color: '#1f2937',
+                    height: rowHeight,
+                    textAlign: col.align || 'left',
                   }}
                 >
                   {String(row[col.key] ?? '')}

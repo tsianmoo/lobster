@@ -3467,77 +3467,19 @@ function ImageStyleConfig({ component }: { component: NonNullable<ReturnType<typ
 function TableStyleConfig({ component }: { component: NonNullable<ReturnType<typeof useDesignerStore.getState>['components'][number]> }) {
   const config = component.config as TableConfig;
   const updateConfig = useDesignerStore((s) => s.updateComponentConfig);
-  const [tableColumns, setTableColumns] = useState<string[]>([]);
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
 
-  // 获取数据表的列字段
-  useEffect(() => {
-    const fetchTableColumns = async () => {
-      const tableId = config.dataSource?.tableConfig?.tableId;
-      if (tableId) {
-        try {
-          const res = await fetch(`/api/data-tables/${tableId}/data`);
-          const data = await res.json();
-          if (data.success && data.data.length > 0) {
-            // 从第一行数据获取所有字段名
-            const columns = Object.keys(data.data[0]);
-            setTableColumns(columns);
-          }
-        } catch (err) {
-          console.error('Failed to fetch table columns:', err);
-        }
-      }
-    };
-    fetchTableColumns();
-  }, [config.dataSource?.tableConfig?.tableId]);
-
-  const addColumn = (field: string) => {
-    // 检查是否已存在
-    if (config.columns.some(col => col.key === field)) {
-      return;
-    }
-    const newColumns = [...config.columns, { key: field, title: field, width: 100 }];
-    updateConfig(component.id, { ...config, columns: newColumns } as TableConfig);
-  };
-
-  const removeColumn = (field: string) => {
-    const newColumns = config.columns.filter(col => col.key !== field);
-    updateConfig(component.id, { ...config, columns: newColumns } as TableConfig);
-  };
-
-  const updateColumn = (field: string, updates: Partial<{ key: string; title: string; width: number }>) => {
-    const newColumns = config.columns.map(col => 
-      col.key === field ? { ...col, ...updates } : col
+  const updateColumn = (key: string, updates: Partial<{ width: number; align: 'left' | 'center' | 'right' }>) => {
+    const newColumns = config.columns.map(col =>
+      col.key === key ? { ...col, ...updates } : col
     );
     updateConfig(component.id, { ...config, columns: newColumns } as TableConfig);
   };
 
-  // 拖拽排序
-  const handleDragStart = (index: number) => {
-    setDragIndex(index);
-  };
-
-  const handleDragOver = (e: React.DragEvent, index: number) => {
-    e.preventDefault();
-    if (dragIndex === null || dragIndex === index) return;
-
-    const newColumns = [...config.columns];
-    const draggedItem = newColumns[dragIndex];
-    newColumns.splice(dragIndex, 1);
-    newColumns.splice(index, 0, draggedItem);
-    
-    updateConfig(component.id, { ...config, columns: newColumns } as TableConfig);
-    setDragIndex(index);
-  };
-
-  const handleDragEnd = () => {
-    setDragIndex(null);
-  };
-
   return (
     <div className="panel-section">
-      <div className="panel-section-title">表格配置</div>
+      <div className="panel-section-title">表格样式</div>
       <div className="space-y-3">
+        {/* 基础开关 */}
         <div className="flex items-center justify-between">
           <span className="text-xs text-gray-500">显示表头</span>
           <button
@@ -3545,15 +3487,6 @@ function TableStyleConfig({ component }: { component: NonNullable<ReturnType<typ
             onClick={() => updateConfig(component.id, { ...config, showHeader: !config.showHeader } as TableConfig)}
           >
             <div className={`w-3.5 h-3.5 rounded-full bg-white transition-transform ${config.showHeader ? 'translate-x-4.5' : 'translate-x-0.5'}`} />
-          </button>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-gray-500">显示序号</span>
-          <button
-            className={`w-9 h-5 rounded-full transition-colors ${config.showIndex ? 'bg-blue-500' : 'bg-gray-300'}`}
-            onClick={() => updateConfig(component.id, { ...config, showIndex: !config.showIndex } as TableConfig)}
-          >
-            <div className={`w-3.5 h-3.5 rounded-full bg-white transition-transform ${config.showIndex ? 'translate-x-4.5' : 'translate-x-0.5'}`} />
           </button>
         </div>
         <div className="flex items-center justify-between">
@@ -3575,69 +3508,69 @@ function TableStyleConfig({ component }: { component: NonNullable<ReturnType<typ
           </button>
         </div>
 
-        {/* 字段选择 */}
-        {tableColumns.length > 0 && (
+        {/* 尺寸设置 */}
+        <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="designer-label">显示字段（可拖拽排序）</label>
-            <div className="space-y-2 mt-2">
-              {config.columns.map((col, index) => (
-                <div 
-                  key={col.key} 
-                  className={`flex items-center gap-2 p-2 border rounded cursor-move transition-colors ${
-                    dragIndex === index ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                  draggable
-                  onDragStart={() => handleDragStart(index)}
-                  onDragOver={(e) => handleDragOver(e, index)}
-                  onDragEnd={handleDragEnd}
-                >
-                  <span className="text-gray-400 text-xs">⋮⋮</span>
+            <label className="designer-label">表头高度</label>
+            <input
+              type="number"
+              className="designer-input w-full"
+              value={config.headerHeight || 40}
+              onChange={(e) => updateConfig(component.id, { ...config, headerHeight: Number(e.target.value) } as TableConfig)}
+              min="24"
+              max="80"
+            />
+          </div>
+          <div>
+            <label className="designer-label">行高</label>
+            <input
+              type="number"
+              className="designer-input w-full"
+              value={config.rowHeight || 36}
+              onChange={(e) => updateConfig(component.id, { ...config, rowHeight: Number(e.target.value) } as TableConfig)}
+              min="24"
+              max="80"
+            />
+          </div>
+        </div>
+
+        {/* 列设置 */}
+        {config.columns.length > 0 && (
+          <div>
+            <label className="designer-label">列设置</label>
+            <div className="space-y-2 mt-1.5">
+              {config.columns.map((col) => (
+                <div key={col.key} className="flex items-center gap-2 p-2 border border-gray-200 rounded-md">
                   <div className="flex-1 min-w-0">
-                    <div className="text-[10px] text-gray-400 truncate">{col.key}</div>
-                    <input
-                      type="text"
-                      className="designer-input w-full text-xs"
-                      value={col.title}
-                      onChange={(e) => updateColumn(col.key, { title: e.target.value })}
-                      placeholder="列标题"
-                    />
+                    <div className="text-[10px] text-gray-400 truncate">{col.title || col.key}</div>
                   </div>
-                  <input
-                    type="number"
-                    className="designer-input w-16 text-xs"
-                    value={col.width || 100}
-                    onChange={(e) => updateColumn(col.key, { width: Number(e.target.value) })}
-                    placeholder="宽度"
-                    min="50"
-                  />
-                  <button
-                    onClick={() => removeColumn(col.key)}
-                    className="text-red-500 hover:text-red-700 text-xs px-2"
-                  >
-                    删除
-                  </button>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <div>
+                      <label className="text-[10px] text-gray-400">宽</label>
+                      <input
+                        type="number"
+                        className="designer-input w-14 text-xs"
+                        value={col.width || 100}
+                        onChange={(e) => updateColumn(col.key, { width: Number(e.target.value) })}
+                        min="40"
+                        max="400"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-gray-400">对齐</label>
+                      <select
+                        className="designer-select w-16 text-xs"
+                        value={col.align || 'left'}
+                        onChange={(e) => updateColumn(col.key, { align: e.target.value as 'left' | 'center' | 'right' })}
+                      >
+                        <option value="left">左</option>
+                        <option value="center">中</option>
+                        <option value="right">右</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
               ))}
-              
-              {/* 添加字段 */}
-              <div className="pt-2 border-t border-gray-200">
-                <select
-                  className="designer-select text-xs"
-                  value=""
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      addColumn(e.target.value);
-                    }
-                  }}
-                >
-                  <option value="">+ 添加字段</option>
-                  {tableColumns
-                    .filter(col => !config.columns.some(c => c.key === col))
-                    .map(col => (
-                      <option key={col} value={col}>{col}</option>
-                    ))}
-                </select>
-              </div>
             </div>
           </div>
         )}
