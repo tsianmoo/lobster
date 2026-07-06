@@ -1346,6 +1346,7 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     const labelColor = config.labelColor || '#666666';
     const valueColor = config.valueColor || '#333333';
     const oRadius = outerRadius;
+    const HOVER_OFFSET = 6; // 悬停时整体移出的距离
 
     // 新增样式字段
     const labelFontWeight = config.labelFontWeight || 400;
@@ -1498,31 +1499,48 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
     }
 
     return (
-      <g className="donut-labels">
+      <g className="donut-labels" style={{ pointerEvents: 'none' }}>
         {labels.filter(lb => lb.visible).map((lb) => {
           const formattedValue = formatValue(lb.value);
           const percentText = `${(lb.percent * 100).toFixed(1)}%`;
+
+          // 悬停时整体移出：计算偏移量
+          const isHovered = hoveredIndex === lb.index;
+          let dx = 0, dy = 0;
+          if (isHovered) {
+            const offsetRad = -lb.midAngle * RADIAN;
+            dx = HOVER_OFFSET * Math.cos(offsetRad);
+            dy = HOVER_OFFSET * Math.sin(offsetRad);
+          }
+
+          // 应用偏移后的坐标
+          const ex = lb.edgeX + dx;
+          const ey = lb.edgeY + dy;
+          const bx = lb.bendX + dx;
+          const by = lb.bendY + dy;
+          const lx = lb.labelX + dx;
+          const ly = lb.labelY + dy;
 
           if (position === 'inside') {
             return (
               <g key={`dlabel-${lb.index}`}>
                 <text
-                  x={lb.labelX}
-                  y={lb.labelY - labelFontSize * 0.4}
+                  x={lx}
+                  y={ly - labelFontSize * 0.4}
                   fill={labelColor}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity, pointerEvents: 'none' }}
+                  style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity }}
                 >
                   {lb.name}
                 </text>
                 <text
-                  x={lb.labelX}
-                  y={lb.labelY + labelFontSize * 0.7 + 2}
+                  x={lx}
+                  y={ly + labelFontSize * 0.7 + 2}
                   fill={valueColor}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity, pointerEvents: 'none' }}
+                  style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity }}
                 >
                   {formattedValue}
                 </text>
@@ -1535,40 +1553,38 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
             <g key={`dlabel-${lb.index}`}>
               {/* 引导线：扇区边缘 → 拐点 → 标签 */}
               <polyline
-                points={`${lb.edgeX},${lb.edgeY} ${lb.bendX},${lb.bendY} ${lb.labelX},${lb.labelY}`}
+                points={`${ex},${ey} ${bx},${by} ${lx},${ly}`}
                 fill="none"
                 stroke={lb.color}
                 strokeWidth={1}
                 opacity={0.7}
-                style={{ pointerEvents: 'none' }}
               />
               {/* 引导线末端小圆点 */}
               <circle
-                cx={lb.edgeX}
-                cy={lb.edgeY}
+                cx={ex}
+                cy={ey}
                 r={2}
                 fill={lb.color}
-                style={{ pointerEvents: 'none' }}
               />
               {/* 名称 */}
               <text
-                x={lb.labelX}
-                y={lb.labelY - labelFontSize * 0.15}
+                x={lx}
+                y={ly - labelFontSize * 0.15}
                 fill={labelColor}
                 textAnchor={lb.textAnchor}
                 dominantBaseline="middle"
-                style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity, pointerEvents: 'none' }}
+                style={{ fontSize: `${labelFontSize}px`, fontWeight: labelFontWeight, fontFamily: labelFontFamily, opacity: labelOpacity }}
               >
                 {lb.name}
               </text>
               {/* 数值 + 百分比 */}
               <text
-                x={lb.labelX}
-                y={lb.labelY + labelFontSize * 0.95}
+                x={lx}
+                y={ly + labelFontSize * 0.95}
                 fill={valueColor}
                 textAnchor={lb.textAnchor}
                 dominantBaseline="middle"
-                style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity, pointerEvents: 'none' }}
+                style={{ fontSize: `${valueFontSize}px`, fontWeight: valueFontWeight, fontFamily: valueFontFamily, opacity: valueOpacity }}
               >
                 {formattedValue} ({percentText})
               </text>
@@ -1641,12 +1657,13 @@ function DonutChartRenderer({ config, data, overrideNameKey, overrideValueKey, c
             {chartData.map((entry, index) => {
               const fillValue = fillPattern !== 'none' ? `url(#donut-pattern-${index}-${fillPattern})` : entry.color;
               const fillOpacity = config.fillOpacity ?? 1;
+              const isCellHovered = hoveredIndex === index;
               return (
                 <Cell
                   key={`cell-${index}`}
                   fill={fillValue}
-                  fillOpacity={fillOpacity}
-                  style={{ cursor: 'pointer', transition: 'opacity 0.15s ease' }}
+                  fillOpacity={isCellHovered ? 0 : fillOpacity}
+                  style={{ cursor: 'pointer', transition: 'fill-opacity 0.2s ease' }}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 />

@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:34:24.746Z",
+    "updatedAt": "2026-07-06T09:38:45.057Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -575,192 +575,6 @@
         "parentId": "comp_1783234333755_1"
       },
       {
-        "id": "comp_1783245463301_2",
-        "type": "bar-chart",
-        "position": {
-          "x": 448,
-          "y": 664
-        },
-        "size": {
-          "width": 480,
-          "height": 312
-        },
-        "config": {
-          "barWidth": 15,
-          "barGap": 4,
-          "legendPosition": "bottom",
-          "margin": {
-            "top": 20,
-            "right": 30,
-            "bottom": 40,
-            "left": 20
-          },
-          "colors": [
-            "#3b82f6",
-            "#60a5fa"
-          ],
-          "data": [
-            {
-              "name": "一月",
-              "value": 400,
-              "value2": 240
-            },
-            {
-              "name": "二月",
-              "value": 300,
-              "value2": 139
-            },
-            {
-              "name": "三月",
-              "value": 200,
-              "value2": 380
-            },
-            {
-              "name": "四月",
-              "value": 278,
-              "value2": 390
-            },
-            {
-              "name": "五月",
-              "value": 189,
-              "value2": 480
-            },
-            {
-              "name": "六月",
-              "value": 239,
-              "value2": 380
-            },
-            {
-              "name": "七月",
-              "value": 349,
-              "value2": 430
-            }
-          ],
-          "dataKeys": [
-            "value",
-            "value2"
-          ],
-          "xAxisKey": "name",
-          "gridConfig": {
-            "show": true,
-            "color": "#d0d0d0",
-            "lineWidth": 1,
-            "lineStyle": "dashed",
-            "opacity": 0.5,
-            "showHorizontal": false,
-            "showVertical": false
-          },
-          "dataSource": {
-            "type": "table",
-            "staticData": [
-              {
-                "name": "一月",
-                "value": 400,
-                "value2": 240
-              },
-              {
-                "name": "二月",
-                "value": 300,
-                "value2": 139
-              },
-              {
-                "name": "三月",
-                "value": 200,
-                "value2": 380
-              },
-              {
-                "name": "四月",
-                "value": 278,
-                "value2": 390
-              },
-              {
-                "name": "五月",
-                "value": 189,
-                "value2": 480
-              },
-              {
-                "name": "六月",
-                "value": 239,
-                "value2": 380
-              },
-              {
-                "name": "七月",
-                "value": 349,
-                "value2": 430
-              }
-            ],
-            "refreshInterval": 0,
-            "tableConfig": {
-              "tableId": "table_1782462853201_baf0ry5sb",
-              "xAxisField": "",
-              "yAxisFields": [],
-              "dimensions": [
-                {
-                  "id": "field_1783245473032_esi7r6mwo",
-                  "field": "单据日期",
-                  "aggregation": "none"
-                }
-              ],
-              "measures": [
-                {
-                  "id": "field_1783245474431_9xsiuovdy",
-                  "field": "求和项:成交金额",
-                  "aggregation": "sum"
-                }
-              ]
-            }
-          }
-        },
-        "chartStyle": {
-          "backgroundColor": "#ffffff",
-          "borderRadius": 8,
-          "padding": 16,
-          "borderColor": "#d1d5db",
-          "borderWidth": 1,
-          "borderStyle": "solid",
-          "borderOpacity": 1,
-          "backgroundOpacity": 1,
-          "backgroundImage": "",
-          "backgroundImageOpacity": 1,
-          "titleColor": "#1f2937",
-          "titleFontSize": 14,
-          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
-          "titleFontWeight": 600,
-          "valueColor": "#3b82f6",
-          "valueFontSize": 24,
-          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
-          "valueFontWeight": 700,
-          "labelColor": "#6b7280",
-          "labelFontSize": 12,
-          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
-          "hoverEffect": "lift",
-          "hoverScale": 1.02,
-          "hoverLift": 4,
-          "transitionDuration": 300,
-          "legendConfig": {
-            "show": true,
-            "position": "topRight",
-            "align": "center",
-            "fontSize": 12,
-            "color": "#6b7280",
-            "offsetX": 0,
-            "offsetY": 0,
-            "customNames": {}
-          }
-        },
-        "axisConfig": {
-          "showXAxis": true,
-          "showYAxis": false,
-          "xLabel": "",
-          "yLabel": "",
-          "xFontSize": 12,
-          "yFontSize": 12
-        },
-        "visible": true,
-        "locked": false,
-        "name": "柱状图 2"
-      },
-      {
         "id": "comp_1783245887348_1",
         "type": "text",
         "position": {
@@ -1109,7 +923,8 @@
             "comp_1783311731789_1",
             "comp_1783326809980_1",
             "comp_1783326814145_2",
-            "comp_1783329994700_1"
+            "comp_1783329994700_1",
+            "comp_1783330584767_1"
           ],
           "dataSource": {
             "type": "table",
@@ -1532,7 +1347,8 @@
             "comp_1783311731789_1",
             "comp_1783326809980_1",
             "comp_1783326814145_2",
-            "comp_1783329994700_1"
+            "comp_1783329994700_1",
+            "comp_1783330584767_1"
           ]
         },
         "chartStyle": {
@@ -2022,6 +1838,174 @@
         "visible": true,
         "locked": false,
         "name": "数字翻牌器 副本 副本"
+      },
+      {
+        "id": "comp_1783330584767_1",
+        "type": "table",
+        "position": {
+          "x": 896,
+          "y": 584
+        },
+        "size": {
+          "width": 480,
+          "height": 280
+        },
+        "config": {
+          "columns": [
+            {
+              "key": "name",
+              "title": "名称"
+            },
+            {
+              "key": "sales",
+              "title": "销量"
+            },
+            {
+              "key": "growth",
+              "title": "增长率"
+            },
+            {
+              "key": "status",
+              "title": "状态"
+            }
+          ],
+          "data": [
+            {
+              "id": "1",
+              "name": "产品A",
+              "sales": 1234,
+              "growth": "12.5%",
+              "status": "活跃"
+            },
+            {
+              "id": "2",
+              "name": "产品B",
+              "sales": 2341,
+              "growth": "8.2%",
+              "status": "活跃"
+            },
+            {
+              "id": "3",
+              "name": "产品C",
+              "sales": 987,
+              "growth": "-3.1%",
+              "status": "暂停"
+            },
+            {
+              "id": "4",
+              "name": "产品D",
+              "sales": 3456,
+              "growth": "22.1%",
+              "status": "活跃"
+            },
+            {
+              "id": "5",
+              "name": "产品E",
+              "sales": 1890,
+              "growth": "5.7%",
+              "status": "审核"
+            }
+          ],
+          "showHeader": true,
+          "striped": true,
+          "bordered": false,
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "id": "1",
+                "name": "产品A",
+                "sales": 1234,
+                "growth": "12.5%",
+                "status": "活跃"
+              },
+              {
+                "id": "2",
+                "name": "产品B",
+                "sales": 2341,
+                "growth": "8.2%",
+                "status": "活跃"
+              },
+              {
+                "id": "3",
+                "name": "产品C",
+                "sales": 987,
+                "growth": "-3.1%",
+                "status": "暂停"
+              },
+              {
+                "id": "4",
+                "name": "产品D",
+                "sales": 3456,
+                "growth": "22.1%",
+                "status": "活跃"
+              },
+              {
+                "id": "5",
+                "name": "产品E",
+                "sales": 1890,
+                "growth": "5.7%",
+                "status": "审核"
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [],
+              "measures": []
+            }
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#ffffff",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 1,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "表格"
       }
     ]
   }
