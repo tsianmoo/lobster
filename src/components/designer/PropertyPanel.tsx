@@ -2049,7 +2049,7 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+                <div className="grid grid-cols-2 gap-1.5 mt-1.5">
                   <div className="relative">
                     <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
                     <select
@@ -2057,39 +2057,48 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                       value={config.labelFontWeight || 400}
                       onChange={(e) => updateConfig(component.id, { ...config, labelFontWeight: Number(e.target.value) } as DonutChartConfig)}
                     >
+                      <option value={100}>极细</option>
+                      <option value={200}>特细</option>
+                      <option value={300}>细体</option>
                       <option value={400}>常规</option>
                       <option value={500}>中等</option>
                       <option value={600}>半粗</option>
                       <option value={700}>粗体</option>
-                    </select>
-                  </div>
-                  <div className="relative">
-                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
-                    <select
-                      className="designer-input w-full !pl-9 text-[11px]"
-                      value={config.labelFontFamily || 'inherit'}
-                      onChange={(e) => updateConfig(component.id, { ...config, labelFontFamily: e.target.value } as DonutChartConfig)}
-                    >
-                      <option value="inherit">默认</option>
-                      <option value="Inter, sans-serif">Inter</option>
-                      <option value="'PingFang SC', sans-serif">苹方</option>
-                      <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
-                      <option value="'Helvetica Neue', sans-serif">Helvetica</option>
-                      <option value="'Courier New', monospace">等宽</option>
+                      <option value={800}>特粗</option>
+                      <option value={900}>极粗</option>
                     </select>
                   </div>
                   <div>
                     <span className="text-[9px] text-gray-500">透明度</span>
-                    <input
-                      type="number"
-                      className="designer-input w-full"
-                      min="0"
-                      max="1"
-                      step="0.1"
-                      value={config.labelOpacity ?? 1}
-                      onChange={(e) => updateConfig(component.id, { ...config, labelOpacity: Number(e.target.value) } as DonutChartConfig)}
-                    />
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="range"
+                        className="flex-1 h-1 accent-blue-500"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value={config.labelOpacity ?? 1}
+                        onChange={(e) => updateConfig(component.id, { ...config, labelOpacity: Number(e.target.value) } as DonutChartConfig)}
+                      />
+                      <span className="text-[10px] text-gray-500 w-7 text-right tabular-nums">{Math.round((config.labelOpacity ?? 1) * 100)}%</span>
+                    </div>
                   </div>
+                </div>
+                <div className="relative mt-1.5">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                  <select
+                    className="designer-input w-full !pl-9 text-[11px]"
+                    value={config.labelFontFamily || 'inherit'}
+                    onChange={(e) => updateConfig(component.id, { ...config, labelFontFamily: e.target.value } as DonutChartConfig)}
+                  >
+                    <option value="inherit">系统默认</option>
+                    <option value="Inter, sans-serif">Inter</option>
+                    <option value="'PingFang SC', sans-serif">苹方</option>
+                    <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                    <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                    <option value="'Courier New', monospace">等宽</option>
+                    <option value="Georgia, serif">衬线体</option>
+                  </select>
                 </div>
               </div>
 
@@ -2116,7 +2125,7 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+                <div className="grid grid-cols-2 gap-1.5 mt-1.5">
                   <div className="relative">
                     <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字重</span>
                     <select
@@ -2124,39 +2133,48 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
                       value={config.valueFontWeight || 600}
                       onChange={(e) => updateConfig(component.id, { ...config, valueFontWeight: Number(e.target.value) } as DonutChartConfig)}
                     >
+                      <option value={100}>极细</option>
+                      <option value={200}>特细</option>
+                      <option value={300}>细体</option>
                       <option value={400}>常规</option>
                       <option value={500}>中等</option>
                       <option value={600}>半粗</option>
                       <option value={700}>粗体</option>
-                    </select>
-                  </div>
-                  <div className="relative">
-                    <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
-                    <select
-                      className="designer-input w-full !pl-9 text-[11px]"
-                      value={config.valueFontFamily || 'inherit'}
-                      onChange={(e) => updateConfig(component.id, { ...config, valueFontFamily: e.target.value } as DonutChartConfig)}
-                    >
-                      <option value="inherit">默认</option>
-                      <option value="Inter, sans-serif">Inter</option>
-                      <option value="'PingFang SC', sans-serif">苹方</option>
-                      <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
-                      <option value="'Helvetica Neue', sans-serif">Helvetica</option>
-                      <option value="'Courier New', monospace">等宽</option>
+                      <option value={800}>特粗</option>
+                      <option value={900}>极粗</option>
                     </select>
                   </div>
                   <div>
                     <span className="text-[9px] text-gray-500">透明度</span>
-                    <input
-                      type="number"
-                      className="designer-input w-full"
-                      min="0"
-                      max="1"
-                      step="0.1"
-                      value={config.valueOpacity ?? 1}
-                      onChange={(e) => updateConfig(component.id, { ...config, valueOpacity: Number(e.target.value) } as DonutChartConfig)}
-                    />
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="range"
+                        className="flex-1 h-1 accent-blue-500"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value={config.valueOpacity ?? 1}
+                        onChange={(e) => updateConfig(component.id, { ...config, valueOpacity: Number(e.target.value) } as DonutChartConfig)}
+                      />
+                      <span className="text-[10px] text-gray-500 w-7 text-right tabular-nums">{Math.round((config.valueOpacity ?? 1) * 100)}%</span>
+                    </div>
                   </div>
+                </div>
+                <div className="relative mt-1.5">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-400 pointer-events-none">字体</span>
+                  <select
+                    className="designer-input w-full !pl-9 text-[11px]"
+                    value={config.valueFontFamily || 'inherit'}
+                    onChange={(e) => updateConfig(component.id, { ...config, valueFontFamily: e.target.value } as DonutChartConfig)}
+                  >
+                    <option value="inherit">系统默认</option>
+                    <option value="Inter, sans-serif">Inter</option>
+                    <option value="'PingFang SC', sans-serif">苹方</option>
+                    <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                    <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+                    <option value="'Courier New', monospace">等宽</option>
+                    <option value="Georgia, serif">衬线体</option>
+                  </select>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 mt-1.5">
                   <div className="relative">

@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T08:53:02.714Z",
+    "updatedAt": "2026-07-06T08:58:47.541Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1596,22 +1596,22 @@
             {
               "name": "分类A",
               "value": 400,
-              "color": "#16a34a"
+              "color": "#ef4444"
             },
             {
               "name": "分类B",
               "value": 300,
-              "color": "#22c55e"
+              "color": "#f97316"
             },
             {
               "name": "分类C",
               "value": 200,
-              "color": "#4ade80"
+              "color": "#f59e0b"
             },
             {
               "name": "分类D",
               "value": 100,
-              "color": "#86efac"
+              "color": "#eab308"
             }
           ],
           "innerRadius": 94,
@@ -1670,14 +1670,16 @@
           "allowOverlap": false,
           "labelPosition": "outside",
           "overlapMode": "adjust",
-          "colorScheme": "自然",
+          "colorScheme": "暖色",
           "fillOpacity": 0.75,
           "fillPattern": "diagonal-stripes",
           "labelColor": "#504F4F",
           "labelFontSize": 10,
           "valueFontSize": 11,
           "valueColor": "#467D8C",
-          "valueFontWeight": 400
+          "valueFontWeight": 400,
+          "patternSize": 7,
+          "patternStrokeWidth": 1.5
         },
         "chartStyle": {
           "backgroundColor": "#BDBDBD",
