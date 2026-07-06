@@ -503,8 +503,10 @@ function ComponentPropertyPanel() {
             {selectedComp.type === 'ranking' && <RankingConfigPanel component={selectedComp} updateConfig={updateComponentConfig} showDataSource={true} />}
             {/* 数字翻牌器显示自己的数据源配置 */}
             {selectedComp.type === 'number-card' && <NumberCardDataSourceConfig component={selectedComp} />}
+            {/* 表格组件显示数据表选择 + 列配置 */}
+            {selectedComp.type === 'table' && <DataSourceConfigSection component={selectedComp} updateConfig={updateComponentConfig} />}
             {/* 图表组件显示数据源面板 */}
-            {hasDataSource && selectedComp.type !== 'ranking' && selectedComp.type !== 'number-card' && (
+            {hasDataSource && selectedComp.type !== 'ranking' && selectedComp.type !== 'number-card' && selectedComp.type !== 'table' && (
               <DataSourcePanel
                 componentId={selectedComp.id}
                 config={selectedComp.config}

@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:51:30.925Z",
+    "updatedAt": "2026-07-06T10:03:18.713Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1953,8 +1953,20 @@
               "tableId": "table_1782462853201_baf0ry5sb",
               "xAxisField": "",
               "yAxisFields": [],
-              "dimensions": [],
-              "measures": []
+              "dimensions": [
+                {
+                  "id": "field_1783332155840_yjcag6f6u",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783332194929_wc3nv3kbo",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                }
+              ]
             }
           },
           "headerHeight": 32
