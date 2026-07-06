@@ -5,7 +5,7 @@
     "description": "",
     "thumbnail": "",
     "createdAt": "2026-06-28T01:02:18.947Z",
-    "updatedAt": "2026-07-06T09:05:49.998Z",
+    "updatedAt": "2026-07-06T09:09:29.862Z",
     "pageConfig": {
       "width": 1920,
       "height": 1080,
@@ -1584,7 +1584,7 @@
         "id": "comp_1783326814145_2",
         "type": "donut-chart",
         "position": {
-          "x": 912,
+          "x": 896,
           "y": 256
         },
         "size": {
@@ -1669,7 +1669,7 @@
           "showDataLabel": true,
           "allowOverlap": false,
           "labelPosition": "outside",
-          "overlapMode": "adjust",
+          "overlapMode": "hide",
           "colorScheme": "自然",
           "fillOpacity": 0.75,
           "fillPattern": "diagonal-stripes",
@@ -1707,9 +1707,9 @@
           "transitionDuration": 300,
           "legendConfig": {
             "show": true,
-            "position": "left",
+            "position": "topRight",
             "align": "center",
-            "fontSize": 12,
+            "fontSize": 10,
             "color": "#014FEC",
             "offsetX": 0,
             "offsetY": 0,

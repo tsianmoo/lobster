@@ -1930,51 +1930,6 @@ function DonutChartStyleConfig({ component }: { component: NonNullable<ReturnTyp
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-1.5">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-gray-500">标签</span>
-            <button
-              className={`w-7 h-4 rounded-full transition-colors ${config.showLabel ? 'bg-blue-500' : 'bg-gray-300'}`}
-              onClick={() => updateConfig(component.id, { ...config, showLabel: !config.showLabel } as DonutChartConfig)}
-            >
-              <div className={`w-3 h-3 rounded-full bg-white transition-transform ${config.showLabel ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
-            </button>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-gray-500">图例</span>
-            <button
-              className={`w-7 h-4 rounded-full transition-colors ${config.showLegend ? 'bg-blue-500' : 'bg-gray-300'}`}
-              onClick={() => updateConfig(component.id, { ...config, showLegend: !config.showLegend } as DonutChartConfig)}
-            >
-              <div className={`w-3 h-3 rounded-full bg-white transition-transform ${config.showLegend ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
-            </button>
-          </div>
-        </div>
-        {config.showLegend && (
-          <div className="relative">
-            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">位置</span>
-            <select
-              className="designer-input w-full !pl-10"
-              value={config.legendPosition}
-              onChange={(e) => updateConfig(component.id, { ...config, legendPosition: e.target.value as DonutChartConfig['legendPosition'] } as DonutChartConfig)}
-            >
-              <option value="top">顶部</option>
-              <option value="bottom">底部</option>
-              <option value="left">左侧</option>
-              <option value="right">右侧</option>
-            </select>
-          </div>
-        )}
-        <div className="relative">
-          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">中心</span>
-          <input
-            type="text"
-            className="designer-input w-full !pl-10"
-            value={config.centerText || ''}
-            onChange={(e) => updateConfig(component.id, { ...config, centerText: e.target.value } as DonutChartConfig)}
-            placeholder="总计"
-          />
-        </div>
 
         {/* 数据标签配置 */}
         <div className="pt-2 border-t border-gray-200">
