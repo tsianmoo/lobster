@@ -1,0 +1,1729 @@
+[
+  {
+    "id": "dashboard_1782608538947",
+    "name": "002",
+    "description": "",
+    "thumbnail": "",
+    "createdAt": "2026-06-28T01:02:18.947Z",
+    "updatedAt": "2026-07-06T05:50:29.699Z",
+    "pageConfig": {
+      "width": 1920,
+      "height": 1080,
+      "backgroundType": "color",
+      "backgroundColor": "#ffffff",
+      "backgroundImage": "",
+      "backgroundMode": "stretch",
+      "backgroundOpacity": 1,
+      "showGrid": false,
+      "gridSize": 10,
+      "gridColor": "#d0d0d0",
+      "gridOpacity": 0.1,
+      "gridLineStyle": "dashed",
+      "gridLineWidth": 1,
+      "componentSpacing": 8
+    },
+    "components": [
+      {
+        "id": "comp_1783234333755_1",
+        "type": "container",
+        "position": {
+          "x": 64,
+          "y": 112
+        },
+        "size": {
+          "width": 824,
+          "height": 456
+        },
+        "config": {
+          "title": "容器",
+          "showTitle": false,
+          "titleFontSize": 14,
+          "titleColor": "#1f2937",
+          "titleAlign": "left",
+          "titleBackground": "#f9fafb",
+          "titleHeight": 32,
+          "background": "#ffffff",
+          "borderColor": "#e5e7eb",
+          "borderWidth": 1,
+          "borderRadius": 4,
+          "padding": 8,
+          "children": [
+            "comp_1783234364854_1",
+            "comp_1783243606623_1",
+            "comp_1783244034540_1",
+            "comp_1783244403688_1",
+            "comp_1783244510872_1",
+            "comp_1783244993700_1",
+            "comp_1783304630500_1",
+            "comp_1783245904181_2"
+          ]
+        },
+        "chartStyle": {
+          "backgroundColor": "#EAB308",
+          "borderRadius": 8,
+          "padding": 16,
+          "borderColor": "#0060F1",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 1,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "容器"
+      },
+      {
+        "id": "comp_1783244034540_1",
+        "type": "bar-chart",
+        "position": {
+          "x": 16,
+          "y": 176
+        },
+        "size": {
+          "width": 784,
+          "height": 264
+        },
+        "config": {
+          "barWidth": 31,
+          "barGap": 4,
+          "legendPosition": "bottom",
+          "margin": {
+            "top": 20,
+            "right": 30,
+            "bottom": 40,
+            "left": 20
+          },
+          "colors": [
+            "#3b82f6",
+            "#60a5fa"
+          ],
+          "data": [
+            {
+              "name": "一月",
+              "value": 400,
+              "value2": 240
+            },
+            {
+              "name": "二月",
+              "value": 300,
+              "value2": 139
+            },
+            {
+              "name": "三月",
+              "value": 200,
+              "value2": 380
+            },
+            {
+              "name": "四月",
+              "value": 278,
+              "value2": 390
+            },
+            {
+              "name": "五月",
+              "value": 189,
+              "value2": 480
+            },
+            {
+              "name": "六月",
+              "value": 239,
+              "value2": 380
+            },
+            {
+              "name": "七月",
+              "value": 349,
+              "value2": 430
+            }
+          ],
+          "dataKeys": [
+            "value",
+            "value2"
+          ],
+          "xAxisKey": "name",
+          "gridConfig": {
+            "show": true,
+            "color": "#d0d0d0",
+            "lineWidth": 1,
+            "lineStyle": "dashed",
+            "opacity": 0.5,
+            "showHorizontal": false,
+            "showVertical": false
+          },
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "name": "一月",
+                "value": 400,
+                "value2": 240
+              },
+              {
+                "name": "二月",
+                "value": 300,
+                "value2": 139
+              },
+              {
+                "name": "三月",
+                "value": 200,
+                "value2": 380
+              },
+              {
+                "name": "四月",
+                "value": 278,
+                "value2": 390
+              },
+              {
+                "name": "五月",
+                "value": 189,
+                "value2": 480
+              },
+              {
+                "name": "六月",
+                "value": 239,
+                "value2": 380
+              },
+              {
+                "name": "七月",
+                "value": 349,
+                "value2": 430
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [
+                {
+                  "id": "field_1783244061037_6h185p5tg",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783244062622_g5g1kk7ld",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                },
+                {
+                  "id": "field_1783244065255_d51xn9cxn",
+                  "field": "求和项:零售金额",
+                  "aggregation": "sum"
+                }
+              ]
+            }
+          },
+          "barStyles": [
+            {
+              "fillPattern": "diagonal-stripes",
+              "patternBackgroundOpacity": 0,
+              "opacity": 1,
+              "patternForegroundColor": "#FFFFFF",
+              "patternSize": 5,
+              "patternStrokeWidth": 1
+            },
+            {
+              "fillPattern": "diagonal-stripes",
+              "patternForegroundColor": "#3651DE",
+              "patternBackgroundOpacity": 0,
+              "patternSize": 6
+            }
+          ]
+        },
+        "chartStyle": {
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "topRight",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#ffffff",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": false,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12,
+          "xFontColor": "#FAFAFA",
+          "xFontOpacity": 1
+        },
+        "visible": true,
+        "locked": false,
+        "name": "柱状图",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783244403688_1",
+        "type": "divider",
+        "position": {
+          "x": 16,
+          "y": 144
+        },
+        "size": {
+          "width": 784,
+          "height": 32
+        },
+        "config": {
+          "type": "horizontal",
+          "lineStyle": "dashed",
+          "color": "#e5e7eb",
+          "thickness": 1,
+          "text": "",
+          "textPosition": "center"
+        },
+        "chartStyle": {
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": 8,
+          "padding": 16,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "分割线",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783244993700_1",
+        "type": "line-chart",
+        "position": {
+          "x": 320,
+          "y": 40
+        },
+        "size": {
+          "width": 464,
+          "height": 96
+        },
+        "config": {
+          "smooth": true,
+          "showDot": true,
+          "legendPosition": "bottom",
+          "colors": [
+            "#22c55e",
+            "#a3e635"
+          ],
+          "data": [
+            {
+              "name": "周一",
+              "value": 120,
+              "value2": 80
+            },
+            {
+              "name": "周二",
+              "value": 200,
+              "value2": 150
+            },
+            {
+              "name": "周三",
+              "value": 150,
+              "value2": 200
+            },
+            {
+              "name": "周四",
+              "value": 280,
+              "value2": 100
+            },
+            {
+              "name": "周五",
+              "value": 200,
+              "value2": 250
+            },
+            {
+              "name": "周六",
+              "value": 350,
+              "value2": 180
+            },
+            {
+              "name": "周日",
+              "value": 300,
+              "value2": 220
+            }
+          ],
+          "dataKeys": [
+            "value",
+            "value2"
+          ],
+          "xAxisKey": "name",
+          "gridConfig": {
+            "show": true,
+            "color": "#d0d0d0",
+            "lineWidth": 1,
+            "lineStyle": "dashed",
+            "opacity": 0.5,
+            "showHorizontal": false,
+            "showVertical": false
+          },
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "name": "周一",
+                "value": 120,
+                "value2": 80
+              },
+              {
+                "name": "周二",
+                "value": 200,
+                "value2": 150
+              },
+              {
+                "name": "周三",
+                "value": 150,
+                "value2": 200
+              },
+              {
+                "name": "周四",
+                "value": 280,
+                "value2": 100
+              },
+              {
+                "name": "周五",
+                "value": 200,
+                "value2": 250
+              },
+              {
+                "name": "周六",
+                "value": 350,
+                "value2": 180
+              },
+              {
+                "name": "周日",
+                "value": 300,
+                "value2": 220
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [
+                {
+                  "id": "field_1783261093737_2dwdtow52",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783261095904_x82gr2dmr",
+                  "field": "求和项:零售金额",
+                  "aggregation": "sum"
+                },
+                {
+                  "id": "field_1783261097805_ev1qrb0e3",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": false,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": false,
+          "showYAxis": false,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "折线图",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783245463301_2",
+        "type": "bar-chart",
+        "position": {
+          "x": 448,
+          "y": 664
+        },
+        "size": {
+          "width": 480,
+          "height": 312
+        },
+        "config": {
+          "barWidth": 15,
+          "barGap": 4,
+          "legendPosition": "bottom",
+          "margin": {
+            "top": 20,
+            "right": 30,
+            "bottom": 40,
+            "left": 20
+          },
+          "colors": [
+            "#3b82f6",
+            "#60a5fa"
+          ],
+          "data": [
+            {
+              "name": "一月",
+              "value": 400,
+              "value2": 240
+            },
+            {
+              "name": "二月",
+              "value": 300,
+              "value2": 139
+            },
+            {
+              "name": "三月",
+              "value": 200,
+              "value2": 380
+            },
+            {
+              "name": "四月",
+              "value": 278,
+              "value2": 390
+            },
+            {
+              "name": "五月",
+              "value": 189,
+              "value2": 480
+            },
+            {
+              "name": "六月",
+              "value": 239,
+              "value2": 380
+            },
+            {
+              "name": "七月",
+              "value": 349,
+              "value2": 430
+            }
+          ],
+          "dataKeys": [
+            "value",
+            "value2"
+          ],
+          "xAxisKey": "name",
+          "gridConfig": {
+            "show": true,
+            "color": "#d0d0d0",
+            "lineWidth": 1,
+            "lineStyle": "dashed",
+            "opacity": 0.5,
+            "showHorizontal": false,
+            "showVertical": false
+          },
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "name": "一月",
+                "value": 400,
+                "value2": 240
+              },
+              {
+                "name": "二月",
+                "value": 300,
+                "value2": 139
+              },
+              {
+                "name": "三月",
+                "value": 200,
+                "value2": 380
+              },
+              {
+                "name": "四月",
+                "value": 278,
+                "value2": 390
+              },
+              {
+                "name": "五月",
+                "value": 189,
+                "value2": 480
+              },
+              {
+                "name": "六月",
+                "value": 239,
+                "value2": 380
+              },
+              {
+                "name": "七月",
+                "value": 349,
+                "value2": 430
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [
+                {
+                  "id": "field_1783245473032_esi7r6mwo",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783245474431_9xsiuovdy",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#ffffff",
+          "borderRadius": 8,
+          "padding": 16,
+          "borderColor": "#d1d5db",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 1,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "topRight",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": false,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "柱状图 2"
+      },
+      {
+        "id": "comp_1783245887348_1",
+        "type": "text",
+        "position": {
+          "x": 1024,
+          "y": -64
+        },
+        "size": {
+          "width": 240,
+          "height": 40
+        },
+        "config": {
+          "content": "双击编辑文本内容",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "fontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "color": "#374151",
+          "align": "left"
+        },
+        "chartStyle": {
+          "backgroundColor": "#f5f5f7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 1,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "文本 2"
+      },
+      {
+        "id": "comp_1783245904181_2",
+        "type": "text",
+        "position": {
+          "x": 24,
+          "y": 32
+        },
+        "size": {
+          "width": 240,
+          "height": 32
+        },
+        "config": {
+          "content": "<span style=\"font-size: 12px;\"><span style=\"color: rgb(255, 255, 255);\">&nbsp;本周业绩<br></span></span>",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "fontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "color": "#374151",
+          "align": "left",
+          "richContent": "<span style=\"font-size: 12px;\"><span style=\"color: rgb(255, 255, 255);\">&nbsp;本周业绩<br></span></span>",
+          "verticalAlign": "middle"
+        },
+        "chartStyle": {
+          "backgroundColor": "#F5F5F7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "文本 3",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783251004468_1",
+        "type": "image",
+        "position": {
+          "x": 1600,
+          "y": 528
+        },
+        "size": {
+          "width": 136,
+          "height": 224
+        },
+        "config": {
+          "src": "/uploads/1783243553795_p2kn1e.png",
+          "alt": "",
+          "link": "",
+          "objectFit": "contain"
+        },
+        "chartStyle": {
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "图片"
+      },
+      {
+        "id": "comp_1783254928514_1",
+        "type": "text",
+        "position": {
+          "x": 64,
+          "y": 32
+        },
+        "size": {
+          "width": 336,
+          "height": 64
+        },
+        "config": {
+          "content": "<span style=\"font-size: 32px;\"><span style=\"font-size: 48px;\">DIANNIU.BI</span></span>",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "fontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "color": "#374151",
+          "align": "left",
+          "richContent": "<span style=\"font-size: 32px;\"><span style=\"font-size: 48px;\">DIANNIU.BI</span></span>",
+          "verticalAlign": "middle"
+        },
+        "chartStyle": {
+          "backgroundColor": "#F5F5F7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "文本 3"
+      },
+      {
+        "id": "comp_1783301706714_1",
+        "type": "filter",
+        "position": {
+          "x": 776,
+          "y": 56
+        },
+        "size": {
+          "width": 240,
+          "height": 32
+        },
+        "config": {
+          "label": "店仓名称",
+          "options": [
+            {
+              "label": "全部",
+              "value": "all"
+            },
+            {
+              "label": "选项一",
+              "value": "option1"
+            },
+            {
+              "label": "选项二",
+              "value": "option2"
+            }
+          ],
+          "defaultValue": "all",
+          "placeholder": "请选择",
+          "multiple": false,
+          "searchable": true,
+          "showSelectAll": true,
+          "inputBorderColor": "#e0e0e0",
+          "inputBackgroundColor": "#dfdddd",
+          "inputTextColor": "#cad3e7",
+          "minWidth": 100,
+          "backgroundColor": "#cfb9b9",
+          "inputPadding": 5,
+          "inputPaddingIndependent": false,
+          "contentFontSize": 12,
+          "labelFontSize": 12,
+          "paddingIndependent": false,
+          "inputBorderWidth": 0,
+          "inputPaddingRight": 0,
+          "inputPaddingTop": 0,
+          "inputPaddingBottom": 0,
+          "inputPaddingLeft": 5,
+          "labelBold": false,
+          "backgroundOpacity": 0,
+          "inputBackgroundOpacity": 0,
+          "borderColor": "#0e56c4",
+          "borderOpacity": 1,
+          "labelColor": "#000000",
+          "contentColor": "#000000",
+          "minHeight": 32,
+          "inputHeight": 30,
+          "inputWidth": 200,
+          "padding": 0,
+          "borderWidth": 0,
+          "showBorder": false,
+          "linkedComponents": [
+            "comp_1783301888681_3",
+            "comp_1783244034540_1",
+            "comp_1783244993700_1",
+            "comp_1783245463301_2",
+            "comp_1783303493718_1",
+            "comp_1783304282695_1",
+            "comp_1783304325047_1",
+            "comp_1783304630500_1",
+            "comp_1783308421998_4",
+            "comp_1783309503929_1",
+            "comp_1783311731789_1"
+          ],
+          "dataSource": {
+            "type": "table",
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb"
+            },
+            "refreshInterval": 0
+          },
+          "fieldConfig": {
+            "valueField": "店仓",
+            "labelField": "店仓"
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#f5f5f7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 0,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "筛选器"
+      },
+      {
+        "id": "comp_1783304630500_1",
+        "type": "number-card",
+        "position": {
+          "x": 24,
+          "y": 56
+        },
+        "size": {
+          "width": 264,
+          "height": 48
+        },
+        "config": {
+          "title": "总销售额",
+          "value": 1234567,
+          "prefix": "",
+          "suffix": "",
+          "decimals": 2,
+          "fontSize": 48,
+          "color": "#3b82f6",
+          "animation": true,
+          "animationDuration": 2000,
+          "dataSource": {
+            "type": "table",
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": []
+            }
+          },
+          "aggregateConfig": {
+            "field": "求和项:成交金额",
+            "method": "sum"
+          },
+          "titleStyle": {
+            "padding": 0,
+            "fontSize": 14,
+            "color": "#6b7280",
+            "fontFamily": "inherit",
+            "opacity": 1,
+            "fontWeight": 400,
+            "align": "center"
+          },
+          "layout": {
+            "swapPosition": false,
+            "verticalAlign": "center"
+          },
+          "showTitle": false,
+          "backgroundOpacity": 0,
+          "backgroundColor": "#BA4747",
+          "backgroundType": "color",
+          "valueStyle": {
+            "padding": 0,
+            "fontSize": 42,
+            "color": "#FFFFFF",
+            "fontFamily": "inherit",
+            "opacity": 100,
+            "fontWeight": 300,
+            "align": "left",
+            "colorOpacity": 1
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#A14646",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "数字翻牌器",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783307028363_1",
+        "type": "text",
+        "position": {
+          "x": 24,
+          "y": 104
+        },
+        "size": {
+          "width": 240,
+          "height": 32
+        },
+        "config": {
+          "content": "<span style=\"font-size: 12px;\"><span style=\"color: rgb(255, 255, 255);\">&nbsp;&nbsp;同比:99%&nbsp; 环比:87%</span></span>",
+          "fontSize": 16,
+          "fontWeight": 400,
+          "fontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "color": "#374151",
+          "align": "left",
+          "richContent": "<span style=\"font-size: 12px;\"><span style=\"color: rgb(255, 255, 255);\">&nbsp;&nbsp;同比:99%&nbsp; 环比:87%</span></span>",
+          "verticalAlign": "top"
+        },
+        "chartStyle": {
+          "backgroundColor": "#F5F5F7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "文本 3 副本",
+        "parentId": "comp_1783234333755_1"
+      },
+      {
+        "id": "comp_1783308421998_4",
+        "type": "number-card",
+        "position": {
+          "x": 896,
+          "y": 112
+        },
+        "size": {
+          "width": 480,
+          "height": 136
+        },
+        "config": {
+          "title": "总销售额",
+          "value": 1234567,
+          "prefix": "",
+          "suffix": "",
+          "decimals": 2,
+          "fontSize": 48,
+          "color": "#3b82f6",
+          "animation": true,
+          "animationDuration": 2000,
+          "dataSource": {
+            "type": "table",
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": []
+            }
+          },
+          "aggregateConfig": {
+            "field": "求和项:成交金额",
+            "method": "sum"
+          },
+          "titleStyle": {
+            "padding": 0,
+            "fontSize": 14,
+            "color": "#000000",
+            "fontFamily": "inherit",
+            "opacity": 1,
+            "fontWeight": 400,
+            "align": "center"
+          },
+          "layout": {
+            "swapPosition": false,
+            "verticalAlign": "center"
+          },
+          "showTitle": true,
+          "backgroundOpacity": 1,
+          "backgroundColor": "#BA4747",
+          "backgroundType": "color",
+          "valueStyle": {
+            "padding": 0,
+            "fontSize": 42,
+            "color": "#000000",
+            "fontFamily": "inherit",
+            "opacity": 100,
+            "fontWeight": 300,
+            "align": "center",
+            "colorOpacity": 1
+          }
+        },
+        "chartStyle": {
+          "backgroundColor": "#A14646",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "数字翻牌器 副本"
+      },
+      {
+        "id": "comp_1783311731789_1",
+        "type": "donut-chart",
+        "position": {
+          "x": 896,
+          "y": 256
+        },
+        "size": {
+          "width": 528,
+          "height": 456
+        },
+        "config": {
+          "data": [
+            {
+              "name": "分类A",
+              "value": 400,
+              "color": "#3b82f6"
+            },
+            {
+              "name": "分类B",
+              "value": 300,
+              "color": "#22c55e"
+            },
+            {
+              "name": "分类C",
+              "value": 200,
+              "color": "#f59e0b"
+            },
+            {
+              "name": "分类D",
+              "value": 100,
+              "color": "#ef4444"
+            }
+          ],
+          "innerRadius": 64,
+          "outerRadius": 103,
+          "showLabel": true,
+          "showLegend": true,
+          "legendPosition": "bottom",
+          "centerText": "总计",
+          "centerValue": "",
+          "dataSource": {
+            "type": "table",
+            "staticData": [
+              {
+                "name": "分类A",
+                "value": 400,
+                "color": "#3b82f6"
+              },
+              {
+                "name": "分类B",
+                "value": 300,
+                "color": "#22c55e"
+              },
+              {
+                "name": "分类C",
+                "value": 200,
+                "color": "#f59e0b"
+              },
+              {
+                "name": "分类D",
+                "value": 100,
+                "color": "#ef4444"
+              }
+            ],
+            "refreshInterval": 0,
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb",
+              "xAxisField": "",
+              "yAxisFields": [],
+              "dimensions": [
+                {
+                  "id": "field_1783311763901_icc2rew0t",
+                  "field": "单据日期",
+                  "aggregation": "none"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "field_1783311765229_ozoe0upio",
+                  "field": "求和项:成交金额",
+                  "aggregation": "sum"
+                }
+              ]
+            }
+          },
+          "colorScheme": "默认",
+          "fillPattern": "diagonal-stripes",
+          "patternForegroundColor": "#474747",
+          "patternOpacity": 0.6,
+          "patternSize": 7,
+          "fillOpacity": 0.6,
+          "showDataLabel": true,
+          "allowOverlap": false,
+          "overlapMode": "hide",
+          "labelPosition": "outside",
+          "valueFormat": "normal",
+          "valueDecimal": 2
+        },
+        "chartStyle": {
+          "backgroundColor": "#ffffff",
+          "borderRadius": 8,
+          "padding": 16,
+          "borderColor": "#d1d5db",
+          "borderWidth": 1,
+          "borderStyle": "solid",
+          "borderOpacity": 1,
+          "backgroundOpacity": 1,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": false,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "环形图"
+      },
+      {
+        "id": "comp_1783312914779_1",
+        "type": "date-range",
+        "position": {
+          "x": 400,
+          "y": 56
+        },
+        "size": {
+          "width": 240,
+          "height": 32
+        },
+        "config": {
+          "label": "日期范围",
+          "format": "YYYY-MM-DD",
+          "startDate": "",
+          "endDate": "",
+          "quickOptions": [
+            "今天",
+            "本周",
+            "本月",
+            "本年"
+          ],
+          "dynamicTime": {
+            "enabled": false,
+            "preset": "custom"
+          },
+          "backgroundOpacity": 0,
+          "borderColor": "#357be3",
+          "borderWidth": 0,
+          "inputBackgroundColor": "#dfdddd",
+          "inputBorderColor": "#ffffff",
+          "backgroundColor": "transparent",
+          "labelFontSize": 12,
+          "contentFontSize": 12,
+          "borderOpacity": 0,
+          "inputBackgroundOpacity": 0,
+          "inputPadding": 0,
+          "inputPaddingIndependent": false,
+          "inputPaddingTop": 0,
+          "inputPaddingRight": 0,
+          "inputPaddingLeft": 0,
+          "inputPaddingBottom": 0,
+          "inputWidth": 120,
+          "inputHeight": 30,
+          "minHeight": 32,
+          "inputBorderWidth": 0,
+          "paddingIndependent": false,
+          "paddingLeft": 0,
+          "padding": 0,
+          "dataSource": {
+            "type": "table",
+            "tableConfig": {
+              "tableId": "table_1782462853201_baf0ry5sb"
+            },
+            "refreshInterval": 0
+          },
+          "fieldConfig": {
+            "dateField": "单据日期"
+          },
+          "linkedComponents": [
+            "comp_1783244034540_1",
+            "comp_1783244993700_1",
+            "comp_1783245463301_2",
+            "comp_1783304630500_1",
+            "comp_1783308421998_4",
+            "comp_1783311731789_1"
+          ]
+        },
+        "chartStyle": {
+          "backgroundColor": "#f5f5f7",
+          "borderRadius": 8,
+          "padding": 0,
+          "borderColor": "#d1d5db",
+          "borderWidth": 0,
+          "borderStyle": "solid",
+          "borderOpacity": 0,
+          "backgroundOpacity": 0,
+          "backgroundImage": "",
+          "backgroundImageOpacity": 1,
+          "titleColor": "#1f2937",
+          "titleFontSize": 14,
+          "titleFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "titleFontWeight": 600,
+          "valueColor": "#3b82f6",
+          "valueFontSize": 24,
+          "valueFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "valueFontWeight": 700,
+          "labelColor": "#6b7280",
+          "labelFontSize": 12,
+          "labelFontFamily": "Inter, PingFang SC, Microsoft YaHei, sans-serif",
+          "hoverEffect": "lift",
+          "hoverScale": 1.02,
+          "hoverLift": 4,
+          "transitionDuration": 300,
+          "legendConfig": {
+            "show": true,
+            "position": "bottom",
+            "align": "center",
+            "fontSize": 12,
+            "color": "#6b7280",
+            "offsetX": 0,
+            "offsetY": 0,
+            "customNames": {}
+          }
+        },
+        "axisConfig": {
+          "showXAxis": true,
+          "showYAxis": true,
+          "xLabel": "",
+          "yLabel": "",
+          "xFontSize": 12,
+          "yFontSize": 12
+        },
+        "visible": true,
+        "locked": false,
+        "name": "日期范围"
+      }
+    ]
+  }
+]
